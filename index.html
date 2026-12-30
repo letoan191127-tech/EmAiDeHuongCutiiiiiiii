@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TranAi cutiii ahihiii</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #0a2540;
+      --bg-mid: #0f3b6e;
+      --bg-light: #1565c0;
+      --card-bg: #ffffff;
+      --card-border: #bfdbfe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --wrong-text: #7f1d1d;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 32px rgba(5, 20, 45, 0.28);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 16px 12px 48px;
+    }
+
+    /* ==========================================================================
+       2. HEADER & HERO TITLE
+       ========================================================================== */
+    .app-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-header {
+      text-align: center;
+      padding: 20px 12px 24px;
+    }
+
+    .hero-title {
+      color: #ffffff;
+      font-size: clamp(1.7rem, 4.2vw, 3.1rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       3. CONTROL BAR & STATUS BAR
+       ========================================================================== */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .mode-select {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #93c5fd;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 260px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .mode-select:focus {
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.55);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #0f3b6e;
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-light:hover {
+      background: #eff6ff;
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-warning {
+      background: #ea580c;
+      color: #ffffff;
+    }
+
+    .btn-warning:hover {
+      background: #c2410c;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stat-blue { color: #1d4ed8; }
+    .stat-green { color: #16a34a; }
+    .stat-red { color: #dc2626; }
+    .stat-navy { color: #0a2540; }
+
+    /* ==========================================================================
+       4. MAIN WORKSPACE (QUESTION CARD + QUESTION MAP)
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .q-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-chapter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      overflow-x: auto;
+    }
+
+    .diagram-box:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .diagram-box img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-hint {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-content {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .option-icon {
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: none;
+    }
+
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-correct .option-icon {
+      display: inline;
+      color: #16a34a;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+      font-weight: 700;
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .option-icon {
+      display: inline;
+      color: #dc2626;
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #f0f9ff;
+      border-left: 5px solid #0284c7;
+      border-top: 1px solid #bae6fd;
+      border-right: 1px solid #bae6fd;
+      border-bottom: 1px solid #bae6fd;
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .explanation-text {
+      font-size: 0.96rem;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .map-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 16px;
+    }
+
+    .map-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0a2540;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .map-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .map-btn:hover {
+      border-color: #2563eb;
+    }
+
+    .map-btn.current {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+    }
+
+    .map-btn.correct {
+      background: #22c55e;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .map-btn.wrong {
+      background: #ef4444;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       5. SUMMARY SCREEN & MODALS
+       ========================================================================== */
+    .summary-card {
+      display: none;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .summary-card.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .summary-score {
+      font-size: 3.4rem;
+      font-weight: 900;
+      color: #1d4ed8;
+      margin: 10px 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .summary-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .import-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .import-status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .import-status.success {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .import-status.error {
+      display: block;
+      background: #fee2e2;
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .map-card {
+        position: static;
+      }
+      .map-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .status-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 16px;
+      }
+      .map-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- PHẦN HỌA TIẾT ĐẦU TRANG -->
+    <header class="hero-header">
+      <h1 class="hero-title">AI CÓ NHU CẦU TẠO WEB ÔN THI INBOX CHO ÁI NHA</h1>
+    </header>
+
+    <!-- THANH ĐIỀU KHIỂN CHẾ ĐỘ ÔN THI -->
+    <section class="control-bar" aria-label="Điều khiển đề thi">
+      <select id="chapterSelect" class="mode-select" aria-label="Chọn bộ câu hỏi ôn thi">
+        <option value="all">Tất cả ngân hàng TCTT (331 câu)</option>
+        <option value="type_tf">Chỉ câu Đúng / Sai (137 câu)</option>
+        <option value="type_mc">Chỉ câu Trắc nghiệm nhiều đáp án (194 câu)</option>
+        <option value="src_orig">Bộ 100 câu Đúng/Sai gốc (5 chương)</option>
+        <option value="pdf_tf">PDF Ôn thi TCTT - Đúng / Sai (37 câu)</option>
+        <option value="pdf_mc">PDF Ôn thi TCTT - Trắc nghiệm (45 câu)</option>
+        <option value="word_mc">Word Đề cương Trắc nghiệm TCTT (149 câu)</option>
+        <option value="ch1">Chương 1: Tổng quan TCTT (36 câu)</option>
+        <option value="ch2">Chương 2: Ngân sách Nhà nước (25 câu)</option>
+        <option value="ch3">Chương 3: Tiền tệ, Lạm phát &amp; CSTT (37 câu)</option>
+        <option value="ch4">Tín dụng &amp; Ngân hàng (18 câu PDF)</option>
+        <option value="ch5">Chương 5: Tài chính Doanh nghiệp (40 câu)</option>
+        <option value="ch6">Chương 6: Tài chính Quốc tế (26 câu)</option>
+        <option value="custom">Câu hỏi tự thêm của tôi</option>
+      </select>
+      <select id="countSelect" class="mode-select" style="min-width: 155px;" aria-label="Chọn số lượng câu">
+        <option value="all">Tất cả câu</option>
+        <option value="10">Đề 10 câu</option>
+        <option value="20">Đề 20 câu</option>
+        <option value="30">Đề 30 câu</option>
+        <option value="50">Đề 50 câu</option>
+        <option value="100">Đề 100 câu</option>
+      </select>
+      <button id="btnShuffle" class="btn btn-light" type="button">🔀 Trộn đề mới</button>
+      <button id="btnOpenImport" class="btn btn-primary" type="button">➕ Thêm / Nhập câu hỏi</button>
+      <button id="btnFinish" class="btn btn-success" type="button">📊 Tổng kết</button>
+    </section>
+
+    <!-- THANH TRẠNG THÁI -->
+    <section class="status-bar" aria-label="Thống kê làm bài">
+      <div class="stat-card">
+        <div class="stat-label">Câu hiện tại</div>
+        <div id="statProgress" class="stat-value stat-blue">1 / 331</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Trả lời đúng</div>
+        <div id="statCorrect" class="stat-value stat-green">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Trả lời sai</div>
+        <div id="statWrong" class="stat-value stat-red">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Điểm (thang 10)</div>
+        <div id="statScore" class="stat-value stat-navy">0.00</div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC LÀM BÀI CHÍNH -->
+    <main id="quizWorkspace" class="workspace">
+      <article class="card">
+        <div class="q-meta">
+          <span id="qBadge" class="q-badge">Câu 1 / 331</span>
+          <span id="qChapter" class="q-chapter">Chương 1</span>
+        </div>
+
+        <h2 id="qText" class="q-text"></h2>
+
+        <div id="diagramBox" class="diagram-box" style="display: none;" title="Bấm để phóng to">
+          <div id="diagramContent"></div>
+          <div class="diagram-hint">🔍 Bấm vào hình vẽ để phóng to chi tiết</div>
+        </div>
+
+        <div id="optionsList" class="options-list"></div>
+
+        <div id="explanationBox" class="explanation-box">
+          <div class="explanation-title">💡 Giải thích chi tiết</div>
+          <div id="explanationText" class="explanation-text"></div>
+        </div>
+
+        <div class="nav-actions">
+          <button id="btnPrev" class="btn btn-light" type="button">← Câu trước</button>
+          <button id="btnNext" class="btn btn-primary" type="button">Câu tiếp theo →</button>
+        </div>
+      </article>
+
+      <aside class="map-card" aria-label="Bản đồ câu hỏi">
+        <div class="map-title">
+          <span>📋 Danh sách câu</span>
+          <span id="mapAnsweredCount" style="font-size: 0.8rem; color: #1d4ed8;">0/331 đã làm</span>
+        </div>
+        <div id="mapGrid" class="map-grid"></div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot" style="background:#2563eb;"></span> Đang xem</span>
+          <span class="legend-item"><span class="dot" style="background:#22c55e;"></span> Đúng</span>
+          <span class="legend-item"><span class="dot" style="background:#ef4444;"></span> Sai</span>
+          <span class="legend-item"><span class="dot" style="background:#cbd5e1;"></span> Chưa làm</span>
+        </div>
+      </aside>
+    </main>
+
+    <!-- MÀN HÌNH TỔNG KẾT -->
+    <section id="summaryCard" class="card summary-card" aria-label="Kết quả bài thi">
+      <h2 style="font-size: 1.5rem; font-weight: 900; color: #0a2540;">KẾT QUẢ BÀI ÔN THI</h2>
+      <div id="summaryScore" class="summary-score">0.00 / 10</div>
+      <p id="summaryMessage" style="font-size: 1rem; color: #334155; font-weight: 600;"></p>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="stat-label">Tổng số câu</div>
+          <div id="sumTotal" class="stat-value stat-blue">0</div>
+        </div>
+        <div class="summary-item">
+          <div class="stat-label">Số câu đúng</div>
+          <div id="sumCorrect" class="stat-value stat-green">0</div>
+        </div>
+        <div class="summary-item">
+          <div class="stat-label">Số câu sai</div>
+          <div id="sumWrong" class="stat-value stat-red">0</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button id="btnReviewWrong" class="btn btn-warning" type="button">🔁 Ôn lại các câu sai</button>
+        <button id="btnNewQuiz" class="btn btn-primary" type="button">🔀 Làm đề mới</button>
+        <button id="btnBackQuiz" class="btn btn-light" type="button">← Quay lại xem bài</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL PHÓNG TO ẢNH -->
+  <div id="zoomModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Phóng to hình minh họa">
+    <div class="modal-content">
+      <button id="btnCloseModal" class="modal-close" type="button">✕ Đóng</button>
+      <div id="modalSvgWrap" class="modal-svg-wrap"></div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM / NHẬP CÂU HỎI -->
+  <div id="importModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Thêm hoặc nhập câu hỏi">
+    <div class="modal-content" style="max-width: 760px;">
+      <button id="btnCloseImport" class="modal-close" type="button">✕ Đóng</button>
+      <h2 style="font-size: 1.3rem; color: #0a2540; font-weight: 900; margin-bottom: 4px;">➕ THÊM / NHẬP CÂU HỎI MỚI</h2>
+      <p style="font-size: 0.88rem; color: #475569;">Tự động lọc trùng lặp &amp; lưu vĩnh viễn trên trình duyệt (localStorage). Hiện có <strong id="customCountBadge" style="color:#1d4ed8;">0</strong> câu hỏi tự thêm.</p>
+
+      <div class="import-tabs">
+        <button id="tabBulk" class="tab-btn active" type="button">📋 Dán hàng loạt (Đúng/Sai hoặc A/B/C/D)</button>
+        <button id="tabSingle" class="tab-btn" type="button">➕ Thêm 1 câu Đúng / Sai</button>
+      </div>
+
+      <div id="panelBulk">
+        <div class="form-group">
+          <label class="form-label" for="bulkChapter">Gán vào chương:</label>
+          <select id="bulkChapter" class="form-control">
+            <option value="ch1">Chương 1: Tổng quan Tài chính - Tiền tệ</option>
+            <option value="ch2">Chương 2: Ngân sách Nhà nước</option>
+            <option value="ch3">Chương 3: Tiền tệ, Lạm phát &amp; CSTT</option>
+            <option value="ch4">Tín dụng &amp; Ngân hàng</option>
+            <option value="ch5">Chương 5: Tài chính Doanh nghiệp</option>
+            <option value="ch6">Chương 6: Tài chính Quốc tế</option>
+            <option value="word_mc">Đề cương Trắc nghiệm tổng hợp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bulkInput">Dán danh sách câu hỏi (cách nhau bởi 1 dòng trống):</label>
+          <textarea id="bulkInput" class="form-control" rows="9" placeholder="Mẫu Đúng/Sai:&#10;Câu: Lạm phát làm giảm sức mua của đồng tiền.&#10;Đáp án: Đ&#10;Giải thích: Khi mức giá chung tăng, mỗi đơn vị tiền mua được ít hàng hóa hơn.&#10;&#10;Hoặc mẫu trắc nghiệm 4 đáp án (A. / B. / C. / D. / Đáp án: A)."></textarea>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
+          <button id="btnClearCustom" class="btn btn-light" type="button" style="color:#dc2626; border-color:#fca5a5;">🗑️ Xóa tất cả câu tự thêm</button>
+          <button id="btnImportBulk" class="btn btn-primary" type="button">💾 Nhập &amp; Lưu câu hỏi</button>
+        </div>
+      </div>
+
+      <div id="panelSingle" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="singleChapter">Chọn chương:</label>
+          <select id="singleChapter" class="form-control">
+            <option value="ch1">Chương 1: Tổng quan Tài chính - Tiền tệ</option>
+            <option value="ch2">Chương 2: Ngân sách Nhà nước</option>
+            <option value="ch3">Chương 3: Tiền tệ, Lạm phát &amp; CSTT</option>
+            <option value="ch4">Tín dụng &amp; Ngân hàng</option>
+            <option value="ch5">Chương 5: Tài chính Doanh nghiệp</option>
+            <option value="ch6">Chương 6: Tài chính Quốc tế</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="singleText">Nội dung nhận định (Đúng / Sai):</label>
+          <textarea id="singleText" class="form-control" rows="3" placeholder="Nhập nội dung câu hỏi nhận định Đúng/Sai..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="singleImage">Ảnh minh họa (tùy chọn, PNG/JPG):</label>
+          <input id="singleImage" type="file" accept="image/*" class="form-control">
+        </div>
+        <div style="display:grid; grid-template-columns: 160px 1fr; gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="singleCorrect">Đáp án đúng:</label>
+            <select id="singleCorrect" class="form-control">
+              <option value="true">Đúng (Đ)</option>
+              <option value="false">Sai (S)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="singleExp">Giải thích chi tiết:</label>
+            <input id="singleExp" class="form-control" type="text" placeholder="Nhập giải thích...">
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <button id="btnAddSingle" class="btn btn-primary" type="button">💾 Lưu câu hỏi này</button>
+        </div>
+      </div>
+
+      <div id="importStatus" class="import-status"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. DANH MỤC CHƯƠNG & HÀM TẠO CÂU HỎI ĐÚNG/SAI + TRẮC NGHIỆM
+       ========================================================================== */
+    const CHAPTER_NAMES = {
+      ch1: 'Chương 1: Tổng quan Tài chính - Tiền tệ',
+      ch2: 'Chương 2: Ngân sách Nhà nước',
+      ch3: 'Chương 3: Tiền tệ, Lạm phát & Chính sách tiền tệ',
+      ch4: 'Tín dụng & Ngân hàng',
+      ch5: 'Chương 5: Tài chính Doanh nghiệp',
+      ch6: 'Chương 6: Tài chính Quốc tế',
+      word_mc: 'Đề cương Trắc nghiệm Tài chính - Tiền tệ (Word)'
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+    function tf(id, chapter, text, isTrue, explanation, source = 'orig') {
+      return {
+        id,
+        chapter,
+        source,
+        isTrueFalse: true,
+        text,
+        options: [
+          { letter: 'Đ', text: 'Đúng (Đ)', isCorrect: isTrue },
+          { letter: 'S', text: 'Sai (S)', isCorrect: !isTrue }
+        ],
+        explanation
+      };
+    }
+
+    function shouldKeepOptionOrder(optTexts) {
+      const pattern = /(cả\s*[a-f0-9]|đáp án\s*[a-f]|mệnh đề\s*[a-f]|tất cả|phương án trên|câu trên|ý trên|ý nào đúng|phương án nào|không có câu nào|không phải các|đều đúng|đều sai|cả 3|cả ba)/i;
+      return optTexts.some(t => pattern.test(t));
+    }
+
+    function mc(id, chapter, text, optTexts, correctIdx, explanation, source = 'word_mc') {
+      return {
+        id,
+        chapter,
+        source,
+        isTrueFalse: false,
+        keepOptionOrder: shouldKeepOptionOrder(optTexts),
+        text,
+        options: optTexts.map((t, i) => ({ text: t, isCorrect: i === correctIdx })),
+        explanation: explanation || `Đáp án đúng: ${optTexts[correctIdx]}`
+      };
+    }
+
+    /* ==========================================================================
+       2. NGÂN HÀNG 331 CÂU HỎI TÀI CHÍNH - TIỀN TỆ
+          - 100 câu Đúng/Sai gốc (id 1 - 100)
+          - 37 câu Đúng/Sai từ PDF Ôn thi TCTT (id 101 - 137)
+          - 45 câu Trắc nghiệm từ PDF Ôn thi TCTT (id 138 - 182)
+          - 149 câu Trắc nghiệm từ Word Đề cương TCTT (id 183 - 331)
+       ========================================================================== */
+    const DEFAULT_QUESTIONS = [
+      // ==================== PHẦN 1: 100 CÂU ĐÚNG / SAI GỐC ====================
+      tf(1, 'ch1', 'Nếu không có Nhà nước thì nền kinh tế sản xuất hàng hóa không thể phát triển được.', true, 'Đáp án: Đúng (Đ). Để nền kinh tế sản xuất hàng hóa phát triển ổn định ở trình độ cao cần vai trò kiến tạo pháp lý, bảo vệ quyền sở hữu và quản lý tiền tệ của Nhà nước.', 'orig'),
+      tf(2, 'ch1', 'Nhà nước và chính sách tài chính là 2 tiền đề ra đời của tài chính tiền tệ.', false, 'Đáp án: Sai (S). Theo giáo trình chuẩn, 2 tiền đề khách quan làm ra đời tài chính là "Sản xuất hàng hóa - tiền tệ" và "Sự ra đời của Nhà nước".', 'orig'),
+      tf(3, 'ch1', 'Phân phối lại là do Nhà nước sử dụng quyền lực chính trị của mình để yêu cầu các doanh nghiệp có lợi nhuận tốt phải chia sẻ với các doanh nghiệp có lợi nhuận kém hơn.', false, 'Đáp án: Sai (S). Phân phối lại là quá trình tiếp tục phân phối các phần thu nhập cơ bản từ phân phối lần đầu nhằm đáp ứng nhu cầu tích lũy, tiêu dùng và điều tiết chung của xã hội.', 'orig'),
+      tf(4, 'ch1', 'Phân phối lại chỉ được thực hiện sau phân phối lần đầu, không thể thực hiện song song.', false, 'Đáp án: Sai (S). Trong thực tiễn hoạt động của nền kinh tế, phân phối lần đầu và phân phối lại có thể diễn ra đan xen, song song và tác động qua lại lẫn nhau.', 'orig'),
+      tf(5, 'ch1', 'Phân phối lần đầu là khi Nhà nước phát hành tiền lần đầu ra công chúng.', false, 'Đáp án: Sai (S). Phân phối lần đầu là quá trình phân phối giá trị sản phẩm xã hội mới tạo ra trong lĩnh vực sản xuất vật chất cho các chủ thể trực tiếp tham gia sản xuất.', 'orig'),
+      tf(6, 'ch1', 'Chỉ có ai có quyền sở hữu mới được sử dụng nguồn tài chính.', false, 'Đáp án: Sai (S). Quyền sở hữu và quyền sử dụng nguồn tài chính có thể tách rời nhau (ví dụ thông qua tín dụng, cho vay hoặc cho thuê tài chính).', 'orig'),
+      tf(7, 'ch1', 'Thị trường tài chính ngắn hạn bao giờ cũng rủi ro hơn thị trường tài chính dài hạn.', false, 'Đáp án: Sai (S). Thị trường tài chính ngắn hạn (thị trường tiền tệ) có tính thanh khoản cao hơn và mức độ rủi ro thấp hơn so với thị trường dài hạn (thị trường vốn).', 'orig'),
+      tf(8, 'ch1', 'Cổ phiếu thuộc thị trường tiền tệ dài hạn.', false, 'Đáp án: Sai (S). Thị trường tiền tệ giao dịch công cụ ngắn hạn (dưới 1 năm). Cổ phiếu là công cụ dài hạn thuộc thị trường vốn.', 'orig'),
+      tf(9, 'ch1', 'Thị trường phi chính thức hấp dẫn các nhà đầu tư không ưa thích rủi ro.', false, 'Đáp án: Sai (S). Thị trường phi chính thức thiếu minh bạch, ít ràng buộc pháp lý chặt chẽ nên có rủi ro cao.', 'orig'),
+      tf(10, 'ch1', 'Khi một doanh nghiệp phát hành thêm cổ phiếu mới để tăng vốn thì cổ phiếu thêm đó thuộc thị trường thứ cấp.', false, 'Đáp án: Sai (S). Mọi đợt phát hành chứng khoán mới để huy động vốn đều thuộc thị trường sơ cấp.', 'orig'),
+
+      tf(11, 'ch2', 'NSNN là quỹ tiền tệ chỉ hình thành từ nguồn thu từ dân chúng của 1 quốc gia.', false, 'Đáp án: Sai (S). Nguồn thu NSNN còn đến từ doanh nghiệp trong nước, FDI, xuất nhập khẩu, tài nguyên Nhà nước, viện trợ không hoàn lại...', 'orig'),
+      tf(12, 'ch2', 'NSNN so với các quỹ tiền tệ khác khác biệt ở chỗ mục tiêu của NSNN là vì cộng đồng còn các quỹ khác thì không có nghĩa vụ phải đóng góp cho cộng đồng.', true, 'Đáp án: Đúng (Đ). NSNN hoạt động không vì mục tiêu lợi nhuận mà phục vụ lợi ích công cộng và nhiệm vụ kinh tế - xã hội toàn quốc gia.', 'orig'),
+      tf(13, 'ch2', 'Nguyên tắc không hoàn trả trực tiếp của NSNN có nghĩa là mọi người không ai được hưởng lợi trực tiếp từ NSNN.', false, 'Đáp án: Sai (S). Người dân vẫn được thụ hưởng dịch vụ công, hạ tầng, an sinh, trợ cấp từ NSNN; không hoàn trả trực tiếp chỉ nghĩa là khoản nộp không gắn với quyền nhận lại tương xứng trực tiếp.', 'orig'),
+      tf(14, 'ch2', 'Cơ chế thị trường giúp các thành viên hoạt động tự phát và tạo ra nhiều sản phẩm, đây là điểm tích cực của nền kinh tế thị trường.', false, 'Đáp án: Sai (S). Tính "tự phát" là khuyết tật tiềm ẩn mất cân đối cung - cầu, khủng hoảng, ô nhiễm...', 'orig'),
+      tf(15, 'ch2', 'Cạnh tranh khiến các doanh nghiệp buộc phải thay đổi công nghệ, đây là điểm hạn chế của nền kinh tế thị trường.', false, 'Đáp án: Sai (S). Cạnh tranh thúc đẩy đổi mới công nghệ là điểm tích cực (động lực phát triển) của kinh tế thị trường.', 'orig'),
+      tf(16, 'ch2', 'Sự quá đa dạng hàng hoá khiến người tiêu dùng khó lựa chọn sản phẩm là nhược điểm của nền kinh tế thị trường.', true, 'Đáp án: Đúng (Đ). Quá nhiều chủng loại hàng hóa và thông tin bất cân xứng khiến người tiêu dùng khó phân biệt chất lượng.', 'orig'),
+      tf(17, 'ch2', 'Độc quyền giúp tập trung nguồn lực và mang lại hiệu quả kinh tế theo quy mô.', true, 'Đáp án: Đúng (Đ). Ở một số ngành đặc thù (điện, nước, hạ tầng lớn), độc quyền giúp tập trung vốn lớn và khai thác lợi thế theo quy mô.', 'orig'),
+      tf(18, 'ch2', 'Phân hoá giàu nghèo càng tăng mạnh thì càng thúc đẩy người nghèo phấn đấu để giảm phân hoá.', false, 'Đáp án: Sai (S). Phân hóa quá sâu sắc làm người nghèo mất cơ hội tiếp cận giáo dục, y tế, vốn và gây bất ổn xã hội.', 'orig'),
+      tf(19, 'ch2', 'Tăng tỷ suất thuế GTGT sẽ làm tăng thu thường xuyên.', true, 'Đáp án: Đúng (Đ). Thuế GTGT thuộc nhóm thu thường xuyên (thu trong cân đối) của NSNN.', 'orig'),
+      tf(20, 'ch2', 'Tăng tỷ suất thuế GTGT sẽ không làm ảnh hưởng tới thu NS vì thuế GTGT là thuế gián thu.', false, 'Đáp án: Sai (S). Thuế GTGT vẫn nộp vào NSNN nên thay đổi thuế suất sẽ ảnh hưởng trực tiếp tới số thu NSNN.', 'orig'),
+      tf(21, 'ch2', 'Vay nợ không tính vào NSNN.', false, 'Đáp án: Sai (S). Các khoản vay nợ được hạch toán vào nguồn bù đắp bội chi trong cân đối NSNN (thu không thường xuyên).', 'orig'),
+      tf(22, 'ch2', 'Thu từ bán tài nguyên sẽ làm tăng thu thường xuyên.', true, 'Đáp án: Đúng (Đ). Theo phân loại nguồn thu từ khai thác/bán tài nguyên khoáng sản, dầu thô trong ngân hàng câu hỏi môn học.', 'orig'),
+      tf(23, 'ch2', 'Nhà nước tăng thuế TNDN trong vài năm rồi quay lại về mức ban đầu sẽ làm tăng thu không thường xuyên.', false, 'Đáp án: Sai (S). Thuế TNDN về bản chất luôn thuộc nhóm thu thường xuyên của NSNN.', 'orig'),
+      tf(24, 'ch2', 'Các khoản mà năm nào cũng nộp vào ngân sách như lãi từ các doanh nghiệp Nhà nước là thu thường xuyên.', false, 'Đáp án: Sai (S). Lợi nhuận từ DNNN phụ thuộc kết quả kinh doanh hàng năm, không mang tính bắt buộc cố định như thuế, phí.', 'orig'),
+      tf(25, 'ch2', 'Thuế mang tính đối trả và hoàn trả trực tiếp.', false, 'Đáp án: Sai (S). Thuế mang tính bắt buộc và KHÔNG hoàn trả trực tiếp.', 'orig'),
+      tf(26, 'ch2', 'Phí và lệ phí đều mang tính đối trả và hoàn trả trực tiếp.', true, 'Đáp án: Đúng (Đ). Người nộp phí và lệ phí nhận lại trực tiếp một dịch vụ công hoặc thủ tục hành chính cụ thể.', 'orig'),
+      tf(27, 'ch2', 'Thuế giá trị gia tăng là thuế gián thu, người nộp thuế và người đóng thuế là 2 người khác nhau.', false, 'Đáp án: Sai (S). Trong thuế gián thu, người nộp thuế và người CHỊU thuế mới là 2 chủ thể khác nhau; "người nộp thuế" và "người đóng thuế" là cùng một chủ thể.', 'orig'),
+      tf(28, 'ch2', 'Thuế thu nhập DN là thuế trực thu, người đóng thuế và người chịu thuế là 1 người.', false, 'Đáp án: Sai (S). Đối tượng nộp/chịu thuế TNDN là tổ chức/pháp nhân doanh nghiệp, và trên thực tế DN vẫn có thể chuyển một phần gánh nặng vào giá bán.', 'orig'),
+      tf(29, 'ch2', 'Chi thường chiếm tỷ trọng lớn nhất trong thời kỳ 1 quốc gia có lương thực cạn kiệt là chi phí đầu tư phát triển hệ thống sản xuất của nền kinh tế.', true, 'Đáp án: Đúng (Đ). Cần ưu tiên đầu tư khôi phục và phát triển sản xuất để bảo đảm an ninh lương thực bền vững.', 'orig'),
+      tf(30, 'ch2', 'Chi thường chiếm tỷ trọng lớn nhất trong thời kỳ 1 quốc gia có lương thực cạn kiệt là chi phúc lợi xã hội.', false, 'Đáp án: Sai (S). Khi lương thực cạn kiệt phải ưu tiên đầu tư sản xuất và nguồn cung thiết yếu.', 'orig'),
+      tf(31, 'ch2', 'Bội chi NS sẽ tăng khi Nhà nước giảm tỷ suất thuế TNDN.', true, 'Đáp án: Đúng (Đ). Giảm thuế suất làm giảm nguồn thu NSNN trong khi chi chưa giảm, dẫn đến tăng bội chi.', 'orig'),
+      tf(32, 'ch2', 'Bội chi NS sẽ giảm khi Nhà nước tăng vay nợ.', false, 'Đáp án: Sai (S). Vay nợ chỉ là nguồn bù đắp bội chi hiện tại chứ không làm giảm bội chi.', 'orig'),
+      tf(33, 'ch2', 'Bội chi NSNN sẽ tăng khi sản xuất trầm lắng.', true, 'Đáp án: Đúng (Đ). Sản xuất đình trệ làm giảm thu thuế và tăng chi hỗ trợ, kích cầu, an sinh.', 'orig'),
+      tf(34, 'ch2', 'Khi xuất khẩu lao động tăng sẽ làm tăng thêm thu nhập nên bội chi sẽ giảm.', true, 'Đáp án: Đúng (Đ). Xuất khẩu lao động tăng kiều hối, thu nhập, tiêu dùng và gián tiếp tăng thu thuế, giảm áp lực chi an sinh.', 'orig'),
+      tf(35, 'ch2', 'Thu hút tiền giấy nhàn rỗi từ lưu thông vào Nhà nước là giải pháp kiềm chế bội chi.', false, 'Đáp án: Sai (S). Đó là biện pháp vay để bù đắp bội chi hoặc kiềm chế lạm phát, không phải giải pháp gốc giảm bội chi.', 'orig'),
+
+      tf(36, 'ch3', 'Hoá tệ ở các vùng khác nhau sẽ rất khác nhau và trong cùng một vùng sẽ chỉ tồn tại được 1 loại hoá tệ.', false, 'Đáp án: Sai (S). Trong cùng một vùng vẫn có thể tồn tại song song nhiều loại hóa tệ cùng lúc.', 'orig'),
+      tf(37, 'ch3', 'Nếu ở một khu vực nào đó mà "lông gà" được nhiều người ưa thích và chấp nhận trong thanh toán thì "lông gà" sẽ được coi là hoá tệ.', true, 'Đáp án: Đúng (Đ). Hóa tệ là bất kỳ hàng hóa thông thường nào được cộng đồng chấp nhận rộng rãi làm vật ngang giá chung.', 'orig'),
+      tf(38, 'ch3', 'Các đồng xu được làm từ kim loại nên gọi là hoá tệ.', false, 'Đáp án: Sai (S). Đồng xu ngày nay có giá trị danh nghĩa lớn hơn nhiều giá trị kim loại nên là tín tệ kim loại.', 'orig'),
+      tf(39, 'ch3', 'Các đồng xu được lưu thông là nhờ vào tín nhiệm của người dân nên gọi là tín tệ.', true, 'Đáp án: Đúng (Đ). Tiền xu hiện đại là tín tệ kim loại dựa trên uy tín Nhà nước và tín nhiệm công chúng.', 'orig'),
+      tf(40, 'ch3', 'Ngân phiếu, cũng như tiền giấy, đều là tín tệ.', true, 'Đáp án: Đúng (Đ). Cả tiền giấy và ngân phiếu đều lưu thông dựa trên sự bảo đảm và tín nhiệm.', 'orig'),
+      tf(41, 'ch3', 'Một sinh viên nợ tiền của cửa hàng cơm cũng hình thành nên tiền ghi sổ.', true, 'Đáp án: Đúng (Đ). Theo cách tiếp cận rộng về ghi chép công nợ thanh toán bù trừ trong bài giảng.', 'orig'),
+      tf(42, 'ch3', 'Khi một nền kinh tế sôi động lên nhưng tổng khối lượng hàng không đổi thì lưu thông tiền không đổi.', false, 'Đáp án: Sai (S). Theo M·V = P·Q, khi kinh tế sôi động, tốc độ lưu thông V tăng hoặc mức giá P biến động làm lưu thông tiền thay đổi.', 'orig'),
+      tf(43, 'ch3', 'Khối lượng tiền và khối lượng hàng luôn luôn tỷ lệ thuận với nhau nếu tốc độ lưu thông giảm xuống.', false, 'Đáp án: Sai (S). Khối lượng tiền M chỉ tỷ lệ thuận thuần túy với Q khi cả P và V không đổi.', 'orig'),
+      tf(44, 'ch3', 'Nền kinh tế trầm lắng có khối lượng tiền không đổi thì khối lượng hàng lưu thông giảm xuống.', true, 'Đáp án: Đúng (Đ). Kinh tế trầm lắng làm V giảm, với M và P ít đổi thì Q = M·V/P giảm theo.', 'orig'),
+      tf(45, 'ch3', 'Nơi có phân hoá giàu nghèo mạnh hơn thường có tốc độ lưu chuyển tiền chậm hơn.', true, 'Đáp án: Đúng (Đ). Người giàu tích lũy nhiều hơn tiêu dùng ngay, người nghèo ít tiền chi tiêu nên vòng quay tiền chậm lại.', 'orig'),
+      tf(46, 'ch3', 'Hệ thống tài chính ngân hàng có thể kìm hãm tốc độ lưu thông tiền.', true, 'Đáp án: Đúng (Đ). Thủ tục thanh toán chậm hoặc lãi suất huy động quá cao hút tiền vào tiết kiệm làm chậm tốc độ lưu thông tiền.', 'orig'),
+      tf(47, 'ch3', 'Lạm phát được cộng vào lãi suất danh nghĩa để tính lãi suất thực.', false, 'Đáp án: Sai (S). Lãi suất thực ≈ Lãi suất danh nghĩa TRỪ tỷ lệ lạm phát.', 'orig'),
+      tf(48, 'ch3', 'Lạm phát luôn là dấu hiệu xấu cho nền kinh tế.', false, 'Đáp án: Sai (S). Lạm phát thấp, vừa phải và ổn định (2–5%/năm) kích thích sản xuất, tiêu dùng và tăng trưởng.', 'orig'),
+      tf(49, 'ch3', 'Lạm phát làm người đi vay được lợi vì họ sẽ nhận được nhiều tiền hơn.', false, 'Đáp án: Sai (S). Người đi vay có lợi do giá trị thực (sức mua) khoản tiền trả nợ giảm đi, không phải nhận nhiều tiền hơn.', 'orig'),
+      tf(50, 'ch3', 'Lạm phát giảm làm thu nhập người dân tăng lên.', false, 'Đáp án: Sai (S). Lạm phát giảm chỉ làm chậm tốc độ mất giá của tiền, không trực tiếp làm tăng thu nhập danh nghĩa.', 'orig'),
+      tf(51, 'ch3', 'Cung tiền lớn hơn cầu tiền dẫn đến lạm phát.', true, 'Đáp án: Đúng (Đ). Cung tiền vượt quá cầu tiền thực tế làm giảm sức mua đồng tiền và đẩy mặt bằng giá tăng.', 'orig'),
+      tf(52, 'ch3', 'Chính sách tiền tệ mở rộng sẽ hướng tới tạo công ăn việc làm và tỷ lệ thất nghiệp bằng 0.', false, 'Đáp án: Sai (S). Không bao giờ đưa thất nghiệp về 0% vì luôn tồn tại tỷ lệ thất nghiệp tự nhiên.', 'orig'),
+      tf(53, 'ch3', 'Chính sách tiền tệ thắt chặt sẽ khiến người tiêu dùng tiêu dùng ít đi.', true, 'Đáp án: Đúng (Đ). CSTT thắt chặt tăng lãi suất, thu hẹp tín dụng, khuyến khích tiết kiệm và giảm chi tiêu.', 'orig'),
+      tf(54, 'ch3', 'Nghiệp vụ thị trường mở nghĩa là NHTW sẽ mở rộng cung tiền.', false, 'Đáp án: Sai (S). OMO gồm cả mua vào (mở rộng cung tiền) và bán ra (thu hẹp cung tiền).', 'orig'),
+      tf(55, 'ch3', 'Nghiệp vụ thị trường mở nghĩa là NHTW mở cửa làm việc với các cá nhân trong nền kinh tế thông qua ngân hàng thương mại.', false, 'Đáp án: Sai (S). NHTW giao dịch giấy tờ có giá trực tiếp với các TCTD/NHTM thành viên.', 'orig'),
+      tf(56, 'ch3', 'Lãi suất chiết khấu của NHTW tăng lên sẽ khiến lượng tiền cung ứng tăng lên.', false, 'Đáp án: Sai (S). Tăng lãi suất chiết khấu làm giảm vay từ NHTW, khiến cung tiền GIẢM.', 'orig'),
+      tf(57, 'ch3', 'Lãi suất tái chiết khấu tăng lên giúp các doanh nghiệp dễ dàng có nguồn vốn để sản xuất kinh doanh.', false, 'Đáp án: Sai (S). Lãi suất tái chiết khấu tăng kéo mặt bằng lãi suất cho vay tăng, làm DN khó tiếp cận vốn hơn.', 'orig'),
+      tf(58, 'ch3', 'Tỷ lệ dự trữ bắt buộc tăng lên làm cung tiền giảm xuống.', true, 'Đáp án: Đúng (Đ). Tăng dự trữ bắt buộc làm giảm số nhân tiền và khả năng cho vay của NHTM ⇒ cung tiền giảm.', 'orig'),
+      tf(59, 'ch3', 'Tỷ lệ dự trữ bắt buộc tăng khiến lượng tiền trong lưu thông tăng lên.', false, 'Đáp án: Sai (S). Tăng dự trữ bắt buộc làm lượng tiền trong lưu thông GIẢM xuống.', 'orig'),
+      tf(60, 'ch3', 'Hạ lãi suất cho vay là chính sách tiền tệ thắt chặt.', false, 'Đáp án: Sai (S). Hạ lãi suất là chính sách tiền tệ MỞ RỘNG (nới lỏng).', 'orig'),
+      tf(61, 'ch3', 'Tăng hạn mức tín dụng sẽ tăng vay nợ trong nền kinh tế.', true, 'Đáp án: Đúng (Đ). Nới hạn mức tín dụng giúp NHTM cho vay nhiều hơn, tăng quy mô vay nợ.', 'orig'),
+
+      tf(62, 'ch5', 'Bản chất bên trong của tài chính doanh nghiệp là quan hệ của doanh nghiệp với nhân viên công ty.', false, 'Đáp án: Sai (S). Bản chất TCDN là toàn bộ quan hệ kinh tế dưới hình thái giá trị phát sinh khi hình thành, phân phối, sử dụng các quỹ tiền tệ của DN (với Nhà nước, thị trường, đối tác, cổ đông và nội bộ).', 'orig'),
+      tf(63, 'ch5', 'Tài chính doanh nghiệp là khâu cơ sở, tạo ra giá trị thặng dư cho nền kinh tế.', true, 'Đáp án: Đúng (Đ). DN trực tiếp tổ chức SXKD tạo của cải vật chất và giá trị thặng dư.', 'orig'),
+      tf(64, 'ch5', 'Mục tiêu của mọi loại hình doanh nghiệp trong nền kinh tế đều là để tạo ra lợi nhuận.', false, 'Đáp án: Sai (S). Còn có doanh nghiệp công ích, doanh nghiệp xã hội hoạt động chủ yếu vì mục tiêu cộng đồng.', 'orig'),
+      tf(65, 'ch5', 'Vốn kinh doanh dù ít cũng phải phát huy hiệu quả nếu người sử dụng biết vay nợ thêm để đủ nguồn vốn.', false, 'Đáp án: Sai (S). Vay nợ thêm khi hiệu quả thấp hơn lãi suất vay sẽ tăng rủi ro và thua lỗ nặng hơn.', 'orig'),
+      tf(66, 'ch5', 'Nguyên tắc tôn trọng pháp luật nói về việc doanh nghiệp phải hạch toán các khoản mục doanh thu và chi phí theo đúng các nội dung liên quan.', true, 'Đáp án: Đúng (Đ). DN phải tuân thủ luật kế toán, luật thuế khi ghi nhận doanh thu và chi phí.', 'orig'),
+      tf(67, 'ch5', 'Tiền chỉ có thể tạo ra thêm tiền thông qua quá trình sản xuất kinh doanh.', false, 'Đáp án: Sai (S). Tiền còn có thể sinh lời qua gửi tiết kiệm, cho vay lấy lãi, đầu tư tài chính...', 'orig'),
+      tf(68, 'ch5', 'Vốn pháp định luôn lớn hơn vốn điều lệ.', false, 'Đáp án: Sai (S). Vốn pháp định là mức tối thiểu theo luật nên vốn điều lệ phải lớn hơn hoặc bằng vốn pháp định.', 'orig'),
+      tf(69, 'ch5', 'Vốn điều lệ luôn phải đạt một con số bắt buộc nào đó của NHTW và dự trữ ở NHTW.', false, 'Đáp án: Sai (S). Vốn điều lệ do thành viên/cổ đông góp cho DN hoạt động, không phải khoản dự trữ bắt buộc ở NHTW.', 'orig'),
+      tf(70, 'ch5', 'Vốn cố định là vốn luôn duy trì giá trị theo mỗi năm do tổng TSCĐ luôn duy trì theo mỗi năm.', false, 'Đáp án: Sai (S). TSCĐ bị hao mòn và khấu hao dần nên giá trị còn lại của vốn cố định giảm dần theo thời gian.', 'orig'),
+      tf(71, 'ch5', 'Vốn lưu động chính là tiền và không thay đổi hình thái trong quá trình sản xuất kinh doanh.', false, 'Đáp án: Sai (S). Vốn lưu động luôn biến đổi hình thái: Tiền → NVL → Sản phẩm dở dang → Thành phẩm → Tiền.', 'orig'),
+      tf(72, 'ch5', 'Vốn cố định sẽ tham gia vào nhiều chu kỳ kinh doanh hơn vốn lưu động.', true, 'Đáp án: Đúng (Đ). Vốn cố định tham gia nhiều chu kỳ SXKD và thu hồi dần qua khấu hao.', 'orig'),
+      tf(73, 'ch5', 'Hao mòn vô hình là hao mòn xảy ra trên tài sản cố định vô hình.', false, 'Đáp án: Sai (S). Hao mòn vô hình là giảm giá trị TSCĐ (kể cả máy móc hữu hình) do tiến bộ KH-KT làm lỗi thời.', 'orig'),
+      tf(74, 'ch5', 'Khi máy móc không phải sử dụng thì sẽ không có hao mòn.', false, 'Đáp án: Sai (S). Không sử dụng vẫn chịu hao mòn tự nhiên (gỉ sét) và hao mòn vô hình (lạc hậu công nghệ).', 'orig'),
+      tf(75, 'ch5', 'Khấu hao ghi nhận sự hao mòn của tài sản để cộng dần giá trị toàn tài sản vào giá bán sản phẩm của 1 năm nào đó.', false, 'Đáp án: Sai (S). Khấu hao phân bổ dần giá trị TSCĐ vào chi phí qua NHIỀU NĂM sử dụng hữu ích.', 'orig'),
+      tf(76, 'ch5', 'Chi phí là tất cả các khoản tiền mà DN phải chi ra cho hoạt động SXKD của mình, bất kể có được ghi nhận vào hoá đơn hay không.', true, 'Đáp án: Đúng (Đ). Theo khái niệm chi phí kinh tế thực tế của doanh nghiệp.', 'orig'),
+      tf(77, 'ch5', 'Chi phí tiền lương mà đưa trực tiếp cho lực lượng lao động của công ty là chi phí sản xuất trực tiếp.', false, 'Đáp án: Sai (S). Chỉ lương công nhân trực tiếp sản xuất mới là chi phí SX trực tiếp; lương quản lý, bán hàng, bảo vệ thuộc nhóm chi phí khác.', 'orig'),
+      tf(78, 'ch5', 'Khi khối lượng sản phẩm càng tăng thì chắc chắn chi phí sản xuất trên 1 sản phẩm sẽ càng tăng.', false, 'Đáp án: Sai (S). Khi sản lượng tăng trong phạm vi công suất, định phí bình quân giảm nên chi phí trên 1 sản phẩm thường GIẢM.', 'orig'),
+      tf(79, 'ch5', 'Chi phí tiếp thị là những chi phí liên quan đến vận chuyển, đóng gói sản phẩm đi bán.', false, 'Đáp án: Sai (S). Chi phí tiếp thị gồm quảng cáo, nghiên cứu thị trường, xúc tiến bán hàng.', 'orig'),
+      tf(80, 'ch5', 'Lương của nhân viên bảo vệ sẽ nằm ở chi phí quản lý hoạt động DN.', true, 'Đáp án: Đúng (Đ). Lương bảo vệ trụ sở/công ty hạch toán vào chi phí quản lý doanh nghiệp.', 'orig'),
+      tf(81, 'ch5', 'Giá thành luôn lớn hơn chi phí thực tế của doanh nghiệp.', false, 'Đáp án: Sai (S). Giá thành chỉ tính chi phí gắn với khối lượng sản phẩm hoàn thành.', 'orig'),
+      tf(82, 'ch5', 'Giá thành sản xuất của 1 kỳ nào đó là toàn bộ giá trị hàng tồn kho trong kỳ.', false, 'Đáp án: Sai (S). Giá thành sản xuất là tổng chi phí SX tính cho số sản phẩm hoàn thành trong kỳ.', 'orig'),
+      tf(83, 'ch5', 'Doanh thu bán hàng của DN là toàn bộ số tiền mặt hiện có của doanh nghiệp.', false, 'Đáp án: Sai (S). Doanh thu là tổng giá trị hàng hóa, dịch vụ đã bán trong kỳ (kể cả bán chịu), khác với tồn quỹ tiền mặt.', 'orig'),
+      tf(84, 'ch5', 'Doanh thu bán hàng chắc chắn sẽ lớn hơn lượng tiền mặt hiện có của doanh nghiệp.', false, 'Đáp án: Sai (S). DN có thể vừa huy động vốn hoặc vay khoản lớn nên tiền mặt hiện có thể lớn hơn doanh thu trong kỳ.', 'orig'),
+      tf(85, 'ch5', 'Lợi nhuận từ hoạt động sản xuất kinh doanh của doanh nghiệp giảm khi ngân hàng tăng lãi khoản cho doanh nghiệp vay.', true, 'Đáp án: Đúng (Đ). Lãi vay tăng làm tăng chi phí tài chính, giảm lợi nhuận thuần từ hoạt động kinh doanh.', 'orig'),
+      tf(86, 'ch5', 'Tăng lợi nhuận đồng nghĩa với thu nhập của mỗi cổ đông góp vốn sẽ tăng.', true, 'Đáp án: Đúng (Đ). Khi số cổ phần không đổi, lợi nhuận sau thuế tăng làm tăng EPS và cổ tức/giá trị cổ đông.', 'orig'),
+
+      tf(87, 'ch6', 'Khi tiền ra khỏi một quốc gia nhưng không có sự trao đổi về hàng thì sẽ không thuộc tài chính quốc tế.', false, 'Đáp án: Sai (S). Kiều hối, viện trợ, đầu tư tài chính (FII), vay nợ quốc tế... không kèm trao đổi hàng vẫn thuộc tài chính quốc tế.', 'orig'),
+      tf(88, 'ch6', 'Mối quan hệ tài chính quốc tế đầu tiên trong lịch sử là trao đổi hàng hoá qua các quốc gia dưới hình thức cống nạp.', true, 'Đáp án: Đúng (Đ). Cống nạp, bồi thường và trao đổi sơ khai là tiền thân sớm nhất của quan hệ TCQT.', 'orig'),
+      tf(89, 'ch6', 'Hợp tác về kinh tế là để khai thác triệt để lợi thế cạnh tranh của các khu vực khác nhau.', true, 'Đáp án: Đúng (Đ). Hợp tác kinh tế giúp khai thác và bổ trợ lợi thế so sánh giữa các quốc gia/khu vực.', 'orig'),
+      tf(90, 'ch6', 'Một nước càng kém phát triển thì càng cần tránh tham gia vào hợp tác quốc tế để tránh bị thâu tóm.', false, 'Đáp án: Sai (S). Nước kém phát triển càng cần hội nhập hợp lý để tranh thủ vốn, công nghệ, thị trường.', 'orig'),
+      tf(91, 'ch6', 'Các quốc gia có quan hệ chính trị tốt thường có các hoạt động đối ngoại tốt.', true, 'Đáp án: Đúng (Đ). Quan hệ chính trị tin cậy là nền tảng thuận lợi cho ngoại giao, thương mại và đầu tư.', 'orig'),
+      tf(92, 'ch6', 'Nếu Mỹ cấp cho Việt Nam hạn mức xuất khẩu thấp hơn Lào thì có thể coi là Mỹ thiếu tôn trọng chủ quyền của Việt Nam hơn Lào.', false, 'Đáp án: Sai (S). Hạn ngạch xuất nhập khẩu là chính sách thương mại theo thỏa thuận, không phải hành vi xâm phạm chủ quyền.', 'orig'),
+      tf(93, 'ch6', 'Nếu Mỹ xâm phạm vào hoạt động của Việt Nam mà không xâm phạm vào hoạt động của Trung Quốc thì đó là vi phạm nguyên tắc bình đẳng.', true, 'Đáp án: Đúng (Đ). Đối xử phân biệt, không tôn trọng quyền và lợi ích ngang nhau là vi phạm nguyên tắc bình đẳng.', 'orig'),
+      tf(94, 'ch6', 'Không có quan hệ tài chính quốc tế nào là không có lợi cho đôi bên trừ viện trợ nước ngoài.', false, 'Đáp án: Sai (S). Viện trợ nước ngoài (ODA) vẫn mang lại lợi ích chính trị, kinh tế, thương mại cho nước tài trợ.', 'orig'),
+      tf(95, 'ch6', 'Đầu tư trực tiếp nước ngoài mang lại nhiều quyền kiểm soát doanh nghiệp cho nhà đầu tư hơn là đầu tư gián tiếp nước ngoài.', true, 'Đáp án: Đúng (Đ). Nhà đầu tư FDI trực tiếp tham gia quản lý, điều hành doanh nghiệp.', 'orig'),
+      tf(96, 'ch6', 'Nhà đầu tư thông qua một quỹ đầu tư để quỹ đó mở một nhà máy ở nước ngoài là đầu tư gián tiếp nước ngoài.', true, 'Đáp án: Đúng (Đ). Nhà đầu tư chỉ góp vốn qua quỹ trung gian, không trực tiếp vận hành nhà máy.', 'orig'),
+      tf(97, 'ch6', 'Khi đầu tư trực tiếp nước ngoài, nhà đầu tư phải có mặt ở quốc gia đó để vận hành doanh nghiệp.', false, 'Đáp án: Sai (S). Nhà đầu tư FDI có thể thuê giám đốc hoặc cử đại diện điều hành.', 'orig'),
+      tf(98, 'ch6', 'ODA là khoản viện trợ không lãi suất, các nước chỉ cần trả gốc, không cần trả lãi.', false, 'Đáp án: Sai (S). ODA gồm viện trợ không hoàn lại và vay ưu đãi (vẫn có lãi suất thấp và thời hạn dài).', 'orig'),
+      tf(99, 'ch6', 'Khi nhận viện trợ từ các nước phát triển, các nước đang phát triển thường sẽ được chuyển giao các công nghệ hiện đại nhất.', false, 'Đáp án: Sai (S). Nước tài trợ thường giữ lại công nghệ lõi hiện đại nhất để bảo vệ lợi thế cạnh tranh.', 'orig'),
+      tf(100, 'ch6', 'Một quốc gia được nhận viện trợ càng nhiều sẽ càng phát triển mạnh.', false, 'Đáp án: Sai (S). Nhận nhiều viện trợ nhưng sử dụng kém hiệu quả có thể gây phụ thuộc và gánh nặng nợ công.', 'orig'),
+
+      // ==================== PHẦN 2: 37 CÂU ĐÚNG / SAI TỪ FILE PDF ÔN THI TCTT ====================
+      // --- Tiền tệ và lưu thông tiền tệ (8 câu Đúng/Sai) ---
+      tf(101, 'ch3', 'Lạm phát là do lượng hàng hóa trong nước nhiều hơn lượng tiền tăng lên trong nước.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Lạm phát xảy ra khi lượng tiền lưu thông tăng vượt quá nhu cầu/khối lượng hàng hóa.', 'pdf_tf'),
+      tf(102, 'ch3', 'Hoá tệ thường có ưu điểm là không có tính vùng miền.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Nhược điểm của hóa tệ là có tính vùng miền cao.', 'pdf_tf'),
+      tf(103, 'ch3', 'Tín tệ là loại tiền mà bản thân nó không có giá trị hoặc giá trị nhỏ, nhưng nhờ tín nhiệm của mọi người nên nó có giá trị trong lưu thông.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(104, 'ch3', 'Bút tệ là tiền không có hình thái vật chất, chỉ thể hiện bằng số dư trên tài khoản, chỉ có thể do NHNN ban hành.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Bút tệ có thể được tạo lập bởi các ngân hàng thương mại (ngân hàng nào cũng được).', 'pdf_tf'),
+      tf(105, 'ch3', 'Lãi suất phản ánh mức sinh lời từ đồng vốn.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(106, 'ch3', 'Lạm phát tăng thì người cho vay được lợi.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Lạm phát tăng làm giảm sức mua khoản tiền thu hồi nên người cho vay bị thiệt.', 'pdf_tf'),
+      tf(107, 'ch3', 'Giả định các yếu tố khác không đổi. Nếu có nhiều người muốn cho vay vốn, ít người muốn đi vay thì lãi suất cho vay sẽ tăng.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Cung vốn lớn hơn cầu vốn làm lãi suất cho vay GIẢM.', 'pdf_tf'),
+      tf(108, 'ch3', 'Tiền bằng vàng thuận tiện trong vận chuyển.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Tiền vàng nặng, cồng kềnh và tốn chi phí bảo quản, vận chuyển khi giao dịch lớn.', 'pdf_tf'),
+
+      // --- Tín dụng (14 câu Đúng/Sai) ---
+      tf(109, 'ch4', 'Khi cấp một khoản tín dụng cho NHTM, NHTW đã tăng lượng tiền cung ứng.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(110, 'ch4', 'Các NHTM có thể dự trữ tiền thấp hơn hoặc bằng tỉ lệ dự trữ bắt buộc.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). NHTM phải dự trữ BẰNG HOẶC CAO HƠN tỷ lệ dự trữ bắt buộc.', 'pdf_tf'),
+      tf(111, 'ch4', 'Nghiệp vụ thị trường mở là hoạt động NHTW mua bán các giấy tờ có giá dài hạn trên thị trường tiền tệ.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Mua bán các giấy tờ có giá NGẮN HẠN trên thị trường tiền tệ.', 'pdf_tf'),
+      tf(112, 'ch4', 'Công cụ hạn mức tín dụng khống chế mức giảm khối lượng tín dụng của các tổ chức tín dụng.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Công cụ hạn mức tín dụng khống chế mức TĂNG tối đa khối lượng tín dụng.', 'pdf_tf'),
+      tf(113, 'ch4', 'Tỉ giá làm thay đổi trực tiếp lượng tiền tệ trong lưu thông.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Tỉ giá tác động GIÁN TIẾP đến lượng tiền tệ trong lưu thông.', 'pdf_tf'),
+      tf(114, 'ch4', 'Tỉ giá liên quan đến tài chính quốc tế, nhưng không liên quan đến chính sách tiền tệ quốc gia.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Tỉ giá liên quan chặt chẽ đến chính sách tiền tệ quốc gia.', 'pdf_tf'),
+      tf(115, 'ch4', 'Quỹ tín dụng thu hút các nguồn tài chính tín dụng tạm thời nhàn rỗi theo nguyên tắc có thời hạn và lãi suất.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(116, 'ch4', 'Lãi suất thực là lãi suất sau khi đã cộng thêm sự biến động của giá trị tiền tệ cũng như tỷ lệ lạm phát.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Phải TRỪ đi tỷ lệ lạm phát.', 'pdf_tf'),
+      tf(117, 'ch4', 'Lãi suất trần, lãi suất sàn là mức lãi suất cao nhất, thấp nhất mà ngân hàng thương mại quy định.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Do Ngân hàng Trung ương (NHTW) quy định.', 'pdf_tf'),
+      tf(118, 'ch4', 'Sự biến động của lãi suất tiền gửi chỉ ảnh hưởng đến quy mô vốn của ngân hàng mà không ảnh hưởng đến khối tiền.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Biến động lãi suất tiền gửi còn ảnh hưởng tới tỷ lệ tiền mặt/tiền gửi và khối cung tiền.', 'pdf_tf'),
+      tf(119, 'ch4', 'Lãi suất chiết khấu là lãi suất của các NHTM đối với khách hàng dưới hình thức chiết khấu các giấy tờ có giá đã đến thời hạn thanh toán.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Chiết khấu giấy tờ có giá TRƯỚC thời hạn thanh toán (chưa đến hạn).', 'pdf_tf'),
+      tf(120, 'ch4', 'Tín dụng dựa trên nguyên tắc hoàn trả hoặc không hoàn trả.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Tín dụng bắt buộc dựa trên nguyên tắc hoàn trả cả gốc và lãi.', 'pdf_tf'),
+      tf(121, 'ch4', 'Trong quan hệ tín dụng người cho vay sẽ chuyển quyền sở hữu vốn cho người đi vay.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Chỉ chuyển quyền SỬ DỤNG vốn có thời hạn, không chuyển quyền sở hữu.', 'pdf_tf'),
+      tf(122, 'ch4', 'Lãi suất tiết kiệm càng cao người dân càng có xu hướng đưa tiền từ cất trữ vào lưu thông.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Lãi suất tiết kiệm cao khiến người dân đưa tiền gửi vào NGÂN HÀNG.', 'pdf_tf'),
+
+      // --- Tài chính quốc tế (6 câu Đúng/Sai) ---
+      tf(123, 'ch6', 'TCQT gắn liền với vòng lưu chuyển vốn nhưng không liên quan đến lưu chuyển hàng hóa.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). TCQT có liên quan chặt chẽ đến lưu chuyển hàng hóa và dịch vụ.', 'pdf_tf'),
+      tf(124, 'ch6', 'Nguyên tắc tôn trọng độc lập chủ quyền trong TCQT có nghĩa là coi các quốc gia có quyền bình đẳng, tự do, tự chủ như nhau.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Nội dung mô tả trên thuộc nguyên tắc BÌNH ĐẲNG.', 'pdf_tf'),
+      tf(125, 'ch6', 'Trong tín dụng quốc tế, tín dụng hàng hóa là loại tín dụng mà nhà xuất khẩu cung cấp cho nhà nhập khẩu dưới hình thức mua bán nợ hàng hóa.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(126, 'ch6', 'Tỷ giá hối đoái hình thành trong hệ thống tài chính quốc tế, không liên quan đến mối tương quan so sánh sức mua hàng hóa giữa các nước.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Tỷ giá hình thành trên cơ sở tương quan so sánh sức mua hàng hóa giữa các nước.', 'pdf_tf'),
+      tf(127, 'ch6', 'Đầu tư quốc tế là các hình thức xuất khẩu tư bản, một hình thức cao hơn của xuất khẩu hàng hóa, đây là 2 hình thức xuất khẩu luôn bổ sung và bổ trợ nhau.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(128, 'ch6', 'Nguồn vốn FDI có liên quan đến vốn đầu tư của Việt Nam ra nước ngoài.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT). FDI bao gồm cả vốn nước ngoài đầu tư vào Việt Nam và vốn Việt Nam đầu tư trực tiếp ra nước ngoài.', 'pdf_tf'),
+
+      // --- Tài chính doanh nghiệp (9 câu Đúng/Sai) ---
+      tf(129, 'ch5', 'Vốn pháp định luôn nhỏ hơn vốn điều lệ.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Vốn pháp định có thể nhỏ hơn HOẶC BẰNG vốn điều lệ.', 'pdf_tf'),
+      tf(130, 'ch5', 'Vốn cố định trong doanh nghiệp bao gồm các khoản nợ của nhà cung cấp, nợ lương công nhân viên.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Các khoản trên liên quan tới nguồn vốn ngắn hạn / vốn lưu động.', 'pdf_tf'),
+      tf(131, 'ch5', 'TCDN là hệ thống các quan hệ kinh tế phát sinh dưới hình thức giá trị trong quá trình hình thành phân phối và sử dụng các quỹ tiền tệ của DN nhằm phát triển xã hội.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Mục tiêu trực tiếp là phục vụ hoạt động sản xuất kinh doanh và phát triển DOANH NGHIỆP.', 'pdf_tf'),
+      tf(132, 'ch5', 'Doanh thu và lợi nhuận đều là 2 chỉ tiêu chịu ảnh hưởng từ chính sách thuế của Nhà nước.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(133, 'ch5', 'Quan hệ tài chính nội bộ của một DN không xét đến quan hệ giữa các cổ đông trong công ty.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Quan hệ giữa các cổ đông là một phần của quan hệ tài chính nội bộ DN.', 'pdf_tf'),
+      tf(134, 'ch5', 'Tài sản cố định hữu hình gồm nhà cửa, máy móc, thiết bị, quyền sử dụng đất, bản quyền phát minh, sáng chế.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Quyền sử dụng đất, bản quyền phát minh, sáng chế là tài sản cố định VÔ HÌNH.', 'pdf_tf'),
+      tf(135, 'ch5', 'Động cơ của đầu tư trực tiếp nước ngoài là tìm kiếm thị trường đầu tư hấp dẫn, an toàn nhằm thu lợi nhuận.', true, 'Đáp án: Đúng (Đ) (PDF Ôn thi TCTT).', 'pdf_tf'),
+      tf(136, 'ch5', 'Nguyên tắc giữ chữ tín trong kinh doanh là doanh nghiệp phải trung thành và giữ nguyên đối tượng khách hàng mục tiêu và bạn hàng mục tiêu.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). Nguyên tắc giữ chữ tín là DN phải trung thành với những cam kết, tuyên bố của mình.', 'pdf_tf'),
+      tf(137, 'ch5', 'Vốn dài hạn của DN không được phép sử dụng cho tài sản ngắn hạn.', false, 'Đáp án: Sai (S) (PDF Ôn thi TCTT). DN hoàn toàn có thể dùng một phần nguồn vốn dài hạn tài trợ cho tài sản ngắn hạn thường xuyên để tăng độ an toàn tài chính.', 'pdf_tf'),
+
+      // ==================== PHẦN 3: 45 CÂU TRẮC NGHIỆM TỪ FILE PDF ÔN THI TCTT ====================
+      // --- Chương 1 (26 câu) ---
+      mc(138, 'ch1', 'Biểu hiện bên ngoài của tài chính được thể hiện ra là:', ['Sự vận động của vốn tiền tệ', 'Quan hệ vay mượn giữa các cá nhân, tổ chức', 'Mối quan hệ kinh tế giữa các bên liên quan', 'Cả A và C'], 0, 'Đáp án đúng: A. Sự vận động của vốn tiền tệ (theo đáp án đỏ trong PDF Ôn thi TCTT).', 'pdf_mc'),
+      mc(139, 'ch1', 'Khâu chủ đạo trong hệ thống tài chính quốc gia:', ['Ngân sách Nhà nước', 'Tín dụng', 'Bảo hiểm', 'Tài chính doanh nghiệp'], 0, 'Đáp án đúng: A. Ngân sách Nhà nước.', 'pdf_mc'),
+      mc(140, 'ch1', 'Tài chính tiền tệ ra đời trong:', ['Nền kinh tế tự cung tự cấp', 'Nền kinh tế trao đổi hàng hoá', 'Nền kinh tế do nhà nước quản lý', 'Cả A và B'], 1, 'Đáp án đúng: B. Nền kinh tế trao đổi hàng hoá.', 'pdf_mc'),
+      mc(141, 'ch1', 'Tài chính tiền tệ giúp giải quyết:', ['Nhu cầu tìm kiếm vật ngang giá đặc biệt cho từng mặt hàng', 'Nhu cầu tìm kiếm phương tiện trao đổi chung', 'Nhu cầu tìm vật có giá trị cao.', 'Nhu cầu in tiền của chính phủ'], 1, 'Đáp án đúng: B. Nhu cầu tìm kiếm phương tiện trao đổi chung.', 'pdf_mc'),
+      mc(142, 'ch1', 'Quan hệ nào sau đây là quan hệ tài chính:', ['Nhà nước đầu tư vốn vào xây dựng bệnh viện', 'Doanh nghiệp đầu tư vốn mở rộng hoạt động kinh doanh', 'Người dân gửi tiền vào Ngân hàng', 'Cả 3 câu trên đều đúng'], 3, 'Đáp án đúng: D. Cả 3 câu trên đều đúng.', 'pdf_mc'),
+      mc(143, 'ch1', 'Hoạt động nào liên quan đến sự hình thành tài chính tiền tệ:', ['Người dân tự trồng trọt và sản xuất nâng cao năng suất.', 'Người dân đổi gà nuôi được lấy gạo người khác trồng được.', 'Cả A, B đều đúng', 'Cả A, B đều sai'], 1, 'Đáp án đúng: B. Người dân đổi gà nuôi được lấy gạo người khác trồng được.', 'pdf_mc'),
+      mc(144, 'ch1', 'Bản chất bên trong của tài chính:', ['Là quan hệ vay mượn', 'Là quan hệ trao đổi hàng hoá dịch vụ', 'Là quan hệ trao đổi tiền mặt', 'Cả A, B, C đều đúng'], 3, 'Đáp án đúng: D. Cả A, B, C đều đúng (theo đáp án đỏ trong PDF Ôn thi TCTT).', 'pdf_mc'),
+      mc(145, 'ch1', 'Tài chính tiền tệ giúp giải quyết (mở rộng):', ['Nhu cầu tìm kiếm phương tiện trao đổi chung', 'Nhu cầu tích luỹ tiết kiệm', 'Cả A và B đều đúng', 'Cả A và B đều sai'], 2, 'Đáp án đúng: C. Cả A và B đều đúng.', 'pdf_mc'),
+      mc(146, 'ch1', 'Nhà nước:', ['Không được tự ý can thiệp vào khối lượng tiền tệ', 'Không thể làm giảm tốc độ trượt giá của tiền', 'Tạo hành lang pháp lý cho thị trường tiền tệ', 'Cả A, B, C đều đúng'], 2, 'Đáp án đúng: C. Tạo hành lang pháp lý cho thị trường tiền tệ.', 'pdf_mc'),
+      mc(147, 'ch1', 'Quỹ tiền tệ gia đình:', ['Không tính nguồn hình thành từ nguồn được biếu tặng', 'Không tính nguồn hình thành từ nguồn đi vay', 'Có thể hình thành từ nguồn tiền lương', 'Cả A, B, C'], 2, 'Đáp án đúng: C. Có thể hình thành từ nguồn tiền lương.', 'pdf_mc'),
+      mc(148, 'ch1', 'Khâu tài chính:', ['Phải gắn với một chủ thể nhất định', 'Là nơi tạo lập quỹ tiền tệ', 'Là nơi sử dụng quỹ tiền tệ', 'Cả A, B và C'], 3, 'Đáp án đúng: D. Cả A, B và C.', 'pdf_mc'),
+      mc(149, 'ch1', 'Các nguồn thu vào ngân sách nhà nước có thể là:', ['Thuế và lệ phí', 'Vay và xin viện trợ', 'Tiền nộp phạt', 'Cả A, B và C'], 3, 'Đáp án đúng: D. Cả A, B và C.', 'pdf_mc'),
+      mc(150, 'ch1', 'Có những mối quan hệ tài chính nào trong hoạt động sau: Người dân gửi tiền vào ngân hàng rồi ngân hàng đưa tiền gửi của người dân cho doanh nghiệp vay:', ['Quan hệ tài chính trực tiếp', 'Quan hệ tài chính gián tiếp', 'Cả A, B đều đúng', 'Cả A, B đều sai'], 2, 'Đáp án đúng: C. Cả A, B đều đúng (theo đáp án đỏ trong PDF Ôn thi TCTT).', 'pdf_mc'),
+      mc(151, 'ch1', 'Thành phần nào thuộc cấu trúc của hệ thống tài chính:', ['Cơ sở hạ tầng của các ngân hàng thương mại', 'Cơ sở hạ tầng của ngân hàng trung ương', 'Cả A, B đều đúng', 'Cả A, B đều sai'], 3, 'Đáp án đúng: D. Cả A, B đều sai (cấu trúc hệ thống tài chính gồm các khâu tài chính, thị trường tài chính, trung gian tài chính...).', 'pdf_mc'),
+      mc(152, 'ch1', 'Nguồn tài chính thuộc về một chủ sở hữu xác định thì:', ['Người chủ đó có quyền sử dụng nguồn tài chính', 'Người chủ đó có quyền quyết định đối với nguồn tài chính', 'Người chủ đó có quyền phân phối nguồn tài chính', 'Cả A, B và C'], 3, 'Đáp án đúng: D. Cả A, B và C.', 'pdf_mc'),
+      mc(153, 'ch1', 'Người có quyền phân phối đối với các nguồn tài chính cụ thể trong nền kinh tế là:', ['Chủ sở hữu nguồn tài chính đó', 'Người sử dụng nguồn tài chính đó', 'Nhà nước sử dụng quyền lực chính trị tự ý can thiệp.', 'Cả A, B và C'], 3, 'Đáp án đúng: D. Cả A, B và C (theo đáp án đỏ trong PDF Ôn thi TCTT).', 'pdf_mc'),
+      mc(154, 'ch1', 'Các phương pháp tính khấu hao tài sản cố định gồm:', ['Phương pháp khấu hao đường thẳng', 'Phương pháp khấu hao theo số dư giảm dần', 'Phương pháp khấu hao theo sản lượng', 'Cả 3 đều đúng'], 3, 'Đáp án đúng: D. Cả 3 đều đúng.', 'pdf_mc'),
+      mc(155, 'ch1', 'Thông qua xem xét dòng tiền người ta sẽ biết được:', ['Doanh nghiệp làm ăn hiệu quả', 'Doanh nghiệp gian lận sản xuất hàng hoá giả', 'Doanh nghiệp có nhiều đối thủ cạnh tranh', 'Cả 3 phương án trên'], 0, 'Đáp án đúng: A. Doanh nghiệp làm ăn hiệu quả.', 'pdf_mc'),
+      mc(156, 'ch1', 'Tín dụng thương mại liên quan tới:', ['Các doanh nghiệp vay tiền ngân hàng để mua hàng', 'Ngân hàng vay tiền ngân hàng trung ương', 'Doanh nghiệp cầm cố hàng hoá cho ngân hàng', 'Hai doanh nghiệp mua bán hàng hoá nhưng chưa thanh toán'], 3, 'Đáp án đúng: D. Hai doanh nghiệp mua bán hàng hoá nhưng chưa thanh toán.', 'pdf_mc'),
+      mc(157, 'ch1', 'Cổ phiếu:', ['Là chứng khoán nợ', 'Chứng nhận số tiền các công ty vay của nhà đầu tư', 'Chứng nhận quyền sở hữu đối với công ty của nhà đầu tư', 'Không được giao dịch trên thị trường thứ cấp'], 2, 'Đáp án đúng: C. Chứng nhận quyền sở hữu đối với công ty của nhà đầu tư.', 'pdf_mc'),
+      mc(158, 'ch1', 'Thị trường vốn:', ['Lưu thông các công cụ tài chính hình thành trên thị trường tiền tệ', 'Độ rủi ro thường thấp hơn thị trường tiền tệ', 'Lợi tức thường cao hơn thị trường tiền tệ', 'Là thị trường trao đổi các giấy tờ có giá ngắn hạn'], 2, 'Đáp án đúng: C. Lợi tức thường cao hơn thị trường tiền tệ.', 'pdf_mc'),
+      mc(159, 'ch1', 'Trái phiếu:', ['Là chứng khoán vốn', 'Luôn ghi tên chủ sở hữu trái phiếu', 'Có thể chuyển nhượng', 'Luôn có thời hạn ngắn'], 2, 'Đáp án đúng: C. Có thể chuyển nhượng.', 'pdf_mc'),
+      mc(160, 'ch1', 'Lãi suất tái chiết khấu là:', ['Là lãi suất do NHTW ấn định', 'Là lãi suất do NHTW cho các NHTM vay (lãi suất chiết khấu)', 'Lãi suất của các khoản vay liên ngân hàng qua đêm', 'Lãi suất NHTM cho khách hàng tốt nhất vay'], 0, 'Đáp án đúng: A. Là lãi suất do NHTW ấn định (theo đáp án đỏ trong PDF Ôn thi TCTT).', 'pdf_mc'),
+      mc(161, 'ch1', 'Tỷ giá hối đoái:', ['Không thể do nhà nước điều chỉnh', 'Không làm thay đổi lượng tiền lưu thông', 'Trực tiếp làm thay đổi lượng tiền trong lưu thông', 'Liên quan đến so sánh sức mua hàng của các nước trên thế giới'], 3, 'Đáp án đúng: D. Liên quan đến so sánh sức mua hàng của các nước trên thế giới.', 'pdf_mc'),
+      mc(162, 'ch1', 'Thị trường vốn ngắn hạn là:', ['Thị trường tiền tệ', 'Thị trường vốn', 'Thị trường mua bán cổ phiếu', 'Thị trường mua bán quyền cổ đông'], 0, 'Đáp án đúng: A. Thị trường tiền tệ.', 'pdf_mc'),
+      mc(163, 'ch1', 'Thị trường thứ cấp:', ['Giao dịch qua các tổ chức phát hành cổ phiếu', 'Giao dịch sản phẩm của thị trường sơ cấp', 'Giao dịch chứng khoán lần đầu', 'Cả A, B và C'], 1, 'Đáp án đúng: B. Giao dịch sản phẩm của thị trường sơ cấp.', 'pdf_mc'),
+
+      // --- Tiền tệ (3 câu trắc nghiệm từ PDF) ---
+      mc(164, 'ch3', 'Bút tệ:', ['Là hóa tệ đầu tiên', 'Là việc dùng bút làm tiền', 'Là việc thanh toán sổ sách giá trị của tiền'], 2, 'Đáp án đúng: C. Là việc thanh toán sổ sách giá trị của tiền.', 'pdf_mc'),
+      mc(165, 'ch3', 'Hoá tệ:', ['Không có tính vùng miền', 'Dễ bảo quản', 'Có tính thống nhất giữa các vùng miền', 'Không có tính đồng nhất'], 3, 'Đáp án đúng: D. Không có tính đồng nhất.', 'pdf_mc'),
+      mc(166, 'ch3', 'Tiền:', ['Bất cứ thứ gì được chấp nhận trong thanh toán', 'Những thứ được nhà nước công nhận', 'Giá trị lớn như vàng bạc', 'Tất cả'], 0, 'Đáp án đúng: A. Bất cứ thứ gì được chấp nhận trong thanh toán.', 'pdf_mc'),
+
+      // --- Tín dụng (4 câu trắc nghiệm từ PDF) ---
+      mc(167, 'ch4', 'Tín dụng (chức năng luân chuyển tiền):', ['Thu hút nguồn tiền để đưa nó thành nguồn tiền nhàn rỗi.', 'Thu hút nguồn tiền nhàn rỗi dài hạn', 'Sử dụng nguồn tiền của cổ đông để cho vay', 'Biến tiền nhàn rỗi thành tiền lưu thông'], 3, 'Đáp án đúng: D. Biến tiền nhàn rỗi thành tiền lưu thông.', 'pdf_mc'),
+      mc(168, 'ch4', 'Tín dụng (đặc trưng):', ['Là quan hệ tài chính có hoàn trả', 'Phải có lãi', 'Có phương án trả nợ', 'Cả 3'], 3, 'Đáp án đúng: D. Cả 3.', 'pdf_mc'),
+      mc(169, 'ch4', 'Lãi suất cho vay của ngân hàng:', ['Thấp hơn lãi suất cho vay tiết kiệm', 'Do ngân hàng trung ương ấn định', 'Lãi suất ngắn hạn thường cao hơn lãi suất dài hạn', 'Cả 3'], 2, 'Đáp án đúng theo PDF Ôn thi TCTT: C. Lãi suất ngắn hạn thường cao hơn lãi suất dài hạn (lưu ý: theo lý thuyết thông thường lãi suất dài hạn thường cao hơn ngắn hạn).', 'pdf_mc'),
+      mc(170, 'ch4', 'Lãi suất danh nghĩa:', ['Lãi suất thực tế trừ tỉ lệ lạm phát', 'Có tính tới giá trị thời gian của tiền', 'Có tính tới trượt giá', 'Lãi suất thực tế cộng tỉ lệ lạm phát'], 3, 'Đáp án đúng: D. Lãi suất thực tế cộng tỉ lệ lạm phát.', 'pdf_mc'),
+
+      // --- Tài chính quốc tế (6 câu trắc nghiệm từ PDF) ---
+      mc(171, 'ch6', 'Tài chính quốc tế:', ['Không liên quan đến lưu chuyển vốn giữa các nước', 'Phải do Liên hợp quốc điều hành', 'Do nước có GDP cao nhất thế giới can thiệp', 'Liên quan đến luân chuyển vốn và hàng hóa giữa các nước.'], 3, 'Đáp án đúng: D. Liên quan đến luân chuyển vốn và hàng hóa giữa các nước.', 'pdf_mc'),
+      mc(172, 'ch6', 'Tín dụng hàng hóa:', ['Nhà nhập khẩu vay tiền mua hàng của nhà xuất khẩu', 'Việc ngân hàng giữa hai bên thay mặt thanh toán', 'Viện trợ bằng hàng hóa thay vì tiền', 'Là nhà nhập khẩu mua nợ hàng hóa của nhà xuất khẩu'], 3, 'Đáp án đúng: D. Là nhà nhập khẩu mua nợ hàng hóa của nhà xuất khẩu.', 'pdf_mc'),
+      mc(173, 'ch6', 'Tỷ giá hối đoái (cơ sở hình thành):', ['Hình thành dựa trên tương quan so sánh sức mua tương đương giữa các nước', 'Hình thành dựa trên GDP tương đương giữa các nước'], 0, 'Đáp án đúng: A. Hình thành dựa trên tương quan so sánh sức mua tương đương giữa các nước.', 'pdf_mc'),
+      mc(174, 'ch6', 'Các quốc gia không được dùng thủ đoạn can thiệp vào công việc nội bộ của nhau là nguyên tắc nào?', ['Tôn trọng độc lập chủ quyền', 'Nguyên tắc tự do', 'Nguyên tắc bình đẳng', 'Cả 3'], 3, 'Đáp án đúng theo PDF Ôn thi TCTT: D. Cả 3 (lưu ý: trọng tâm là nguyên tắc tôn trọng độc lập chủ quyền).', 'pdf_mc'),
+      mc(175, 'ch6', 'Đầu tư quốc tế:', ['Xuất khẩu hàng hóa', 'Xuất khẩu tư bản', 'Cho vay nợ tiền', 'Cả ba'], 1, 'Đáp án đúng: B. Xuất khẩu tư bản.', 'pdf_mc'),
+      mc(176, 'ch6', 'Xuất khẩu hàng hóa liên quan tới:', ['Tăng cầu ngoại tệ trong nước', 'Giảm cầu ngoại tệ trong nước', 'Tăng cung ngoại tệ trong nước', 'Giảm cung ngoại tệ trong nước'], 2, 'Đáp án đúng: C. Tăng cung ngoại tệ trong nước.', 'pdf_mc'),
+
+      // --- Tài chính doanh nghiệp (6 câu trắc nghiệm từ PDF) ---
+      mc(177, 'ch5', 'Hao mòn do tiến bộ khoa học kỹ thuật là:', ['Hao mòn hữu hình', 'Hao mòn vô hình', 'Vừa vô hình vừa hữu hình', 'Không vô hình, không hữu hình'], 1, 'Đáp án đúng: B. Hao mòn vô hình.', 'pdf_mc'),
+      mc(178, 'ch5', 'Vai trò của tài chính DN:', ['Huy động vốn', 'Đòn bẩy kinh tế', 'Giám sát kiểm tra hoạt động DN', 'Cả 3'], 3, 'Đáp án đúng: D. Cả 3.', 'pdf_mc'),
+      mc(179, 'ch5', 'Tài chính doanh nghiệp:', ['Quan tâm đến huy động vốn', 'Quan tâm đến sử dụng vốn', 'Cả A, B đều đúng', 'Cả A, B đều sai'], 2, 'Đáp án đúng: C. Cả A, B đều đúng.', 'pdf_mc'),
+      mc(180, 'ch5', 'Doanh thu và lợi nhuận:', ['Luôn biến đổi cùng chiều', 'Đều không liên quan đến chi phí', '2 nội dung quan trọng của TCDN', 'Cả 3'], 2, 'Đáp án đúng: C. 2 nội dung quan trọng của TCDN.', 'pdf_mc'),
+      mc(181, 'ch5', 'Quan hệ tài chính nội bộ trong DN bao gồm:', ['Quan hệ giữa công ty mẹ và công ty con', 'Quan hệ giữa các cổ đông', 'Quan hệ giữa các nhân viên', 'Cả 3'], 3, 'Đáp án đúng: D. Cả 3.', 'pdf_mc'),
+      mc(182, 'ch5', 'Nguyên tắc giữ chữ tín có nghĩa là:', ['DN phải trung thành với khách hàng', 'DN phải trung thành với bạn hàng', 'DN phải trung thành với nhà nước', 'DN phải trung thành với những tuyên bố của mình'], 3, 'Đáp án đúng: D. DN phải trung thành với những tuyên bố của mình.', 'pdf_mc'),
+
+      // ==================== PHẦN 4: 149 CÂU TRẮC NGHIỆM TỪ FILE WORD ĐỀ CƯƠNG TCTT ====================
+      mc(183, 'word_mc', 'Câu 1 (Word): Mức độ thanh khoản của một tài sản được xác định bởi:', ['Chi phí thời gian để chuyển tài sản đó thành tiền mặt.', 'Chi phí tài chính để chuyển tài sản đó thành tiền mặt.', 'Khả năng tài sản có thể được bán một cách dễ dàng với giá thị trường.', 'Cả A và B.', 'Có người sẵn sàng trả một số tiền để sở hữu tài sản đó.'], 3, 'Đáp án đúng: D. Cả A và B (theo gạch chân trong file Word).'),
+      mc(184, 'word_mc', 'Câu 2 (Word): Trong nền kinh tế hiện vật, một con gà có giá bằng 10 ổ bánh mỳ, một bình sữa có giá bằng 5 ổ bánh mỳ. Giá của một bình sữa tính theo hàng hóa khác là:', ['10 ổ bánh mỳ.', '2 con gà', 'Nửa con gà', 'Không có ý nào đúng'], 2, 'Đáp án đúng: C. Nửa con gà (5 ổ bánh mỳ = 1/2 của 10 ổ bánh mỳ).'),
+      mc(185, 'word_mc', 'Câu 3 (Word): Trong các tài sản sau đây: (1) Tiền mặt; (2) Cổ phiếu; (3) Máy giặt cũ; (4) Ngôi nhà cấp 4. Trật tự sắp xếp theo mức độ thanh khoản giảm dần của các tài sản đó là:', ['1-4-3-2', '4-3-1-2', '2-1-4-3', 'Không có câu nào trên đây đúng'], 3, 'Đáp án đúng: D. Không có câu nào trên đây đúng (thứ tự đúng là 1-2-3-4).'),
+      mc(186, 'word_mc', 'Câu 4 (Word): Mức cung tiền tệ thực hiện chức năng làm phương tiện trao đổi tốt nhất là:', ['M1.', 'M2.', 'M3.', 'Vàng và ngoại tệ mạnh.', 'Không có phương án nào đúng.'], 0, 'Đáp án đúng: A. M1 (gồm tiền mặt lưu thông và tiền gửi không kỳ hạn có thể phát séc).'),
+      mc(187, 'word_mc', 'Câu 5 (Word): Mệnh đề nào không đúng trong các mệnh đề sau đây:', ['Giá trị của tiền là lượng hàng hóa mà tiền có thể mua được.', 'Lạm phát làm giảm giá trị của tiền tệ.', 'Lạm phát là tình trạng giá cả tăng lên.', 'Nguyên nhân của lạm phát là do giá cả tăng lên.'], 3, 'Đáp án đúng: D. Nguyên nhân của lạm phát là do giá cả tăng lên (giá cả tăng là biểu hiện, không phải nguyên nhân).'),
+      mc(188, 'word_mc', 'Câu 6 (Word): Điều kiện để một hàng hóa được chấp nhận là tiền trong nền kinh tế gồm:', ['Thuận lợi trong việc sản xuất ra hàng loạt và dễ dàng trong việc xác định giá trị.', 'Được chấp nhận rộng rãi.', 'Có thể chia nhỏ và sử dụng lâu dài mà không bị hư hỏng.', 'Cả 3 phương án trên.', 'Không có phương án nào đúng.'], 3, 'Đáp án đúng: D. Cả 3 phương án trên.'),
+      mc(189, 'word_mc', 'Câu 7 (Word): Trong thời kỳ chế độ bản vị vàng:', ['Chế độ tỷ giá cố định và xác định dựa trên cơ sở "ngang giá vàng".', 'Thương mại giữa các nước được khuyến khích.', 'Ngân hàng Trung ương hoàn toàn có thể ấn định được lượng tiền cung ứng.', 'Đáp án A và B.'], 3, 'Đáp án đúng: D. Đáp án A và B.'),
+      mc(190, 'word_mc', 'Câu 8 (Word): Chức năng nào của tiền tệ được các nhà kinh tế học hiện đại quan niệm là chức năng quan trọng nhất?', ['Phương tiện trao đổi.', 'Phương tiện đo lường và biểu hiện giá trị.', 'Phương tiện lưu giữ giá trị.', 'Phương tiện thanh toán quốc tế.', 'Không phải các ý trên.'], 0, 'Đáp án đúng: A. Phương tiện trao đổi.'),
+      mc(191, 'word_mc', 'Câu 9 (Word): Đông kết giá cả là cần thiết để:', ['Ngăn chặn tâm lý lạm phát trong khi nền kinh tế chưa bị lạm phát.', 'Ngăn chặn diễn biến của những hậu quả sau lạm phát.', 'Ngăn chặn tâm lý lạm phát trong khi nền kinh tế mới bị lạm phát được 5 năm.', 'Ngăn chặn tâm lý lạm phát trong khi nền kinh tế bắt đầu có dấu hiệu bị lạm phát.', 'Ngăn chặn tâm lý lạm phát trong khi nền kinh tế thoát khỏi tình trạng tái bùng nổ lạm phát.'], 3, 'Đáp án đúng: D. Ngăn chặn tâm lý lạm phát trong khi nền kinh tế bắt đầu có dấu hiệu bị lạm phát.'),
+      mc(192, 'word_mc', 'Câu 10 (Word): Tính thanh khoản (tính lỏng) của một loại tài sản được xác định bởi các yếu tố dưới đây:', ['Chi phí thời gian để chuyển tài sản đó thành tiền mặt.', 'Chi phí tài chính để chuyển tài sản đó thành tiền mặt.', 'Khả năng tài sản có thể được bán với giá thị trường của nó.', 'Cả A và B.', 'Cả A và C.'], 3, 'Đáp án đúng: D. Cả A và B.'),
+      mc(193, 'word_mc', 'Câu 11 (Word): Việc chuyển từ loại tiền tệ có giá trị thực (Commodities money) sang tiền quy ước (fiat money) được xem là một bước phát triển trong lịch sử tiền tệ bởi vì:', ['Tiết kiệm chi phí lưu thông tiền tệ.', 'Tăng cường khả năng kiểm soát của các cơ quan chức năng của Nhà nước đối với các hoạt động kinh tế.', 'Chỉ như vậy mới có thể đáp ứng nhu cầu của sản xuất và trao đổi hàng hóa trong nền kinh tế.', 'Tiết kiệm được khối lượng vàng đáp ứng cho các mục đích sử dụng khác.'], 2, 'Đáp án đúng: C. Chỉ như vậy mới có thể đáp ứng nhu cầu của sản xuất và trao đổi hàng hóa trong nền kinh tế.'),
+      mc(194, 'word_mc', 'Câu 12 (Word): Giá cả trong nền kinh tế trao đổi bằng hiện vật (barter economy) được tính dựa trên cơ sở:', ['Theo cung cầu hàng hóa.', 'Theo cung cầu hàng hóa và sự điều tiết của chính phủ.', 'Một cách ngẫu nhiên.', 'Theo giá cả của thị trường quốc tế.'], 0, 'Đáp án đúng: A. Theo cung cầu hàng hóa.'),
+      mc(195, 'word_mc', 'Câu 13 (Word): Thanh toán bằng thẻ ngân hàng có thể được phổ biến rộng rãi trong các nền kinh tế hiện đại và Việt Nam bởi vì:', ['Thanh toán bằng thẻ ngân hàng là hình thức thanh toán không dùng tiền mặt đơn giản, thuận tiện, an toàn, với chi phí thấp nhất.', 'Các nước đó và Việt Nam có điều kiện đầu tư lớn.', 'Đây là hình thức phát triển nhất của thanh toán không dùng tiền mặt cho đến ngày nay.', 'Hình thức này có thể làm cho bất kỳ đồng tiền nào cũng có thể coi là tiền quốc tế và có thể được chi tiêu miễn thuế ở nước ngoài với số lượng không hạn chế.'], 0, 'Đáp án đúng: A. Đơn giản, thuận tiện, an toàn, với chi phí thấp nhất.'),
+      mc(196, 'word_mc', 'Câu 14 (Word): "Giấy bạc ngân hàng" thực chất là:', ['Một loại tín tệ.', 'Tiền được làm bằng giấy.', 'Tiền được ra đời thông qua hoạt động tín dụng và ghi trên hệ thống tài khoản của ngân hàng.', 'Tiền gửi ban đầu và tiền gửi do các ngân hàng thương mại tạo ra.'], 0, 'Đáp án đúng: A. Một loại tín tệ.'),
+      mc(197, 'word_mc', 'Câu 15 (Word): Vai trò của vốn đối với các doanh nghiệp là:', ['Điều kiện tiền đề, đảm bảo sự tồn tại ổn định và phát triển.', 'Điều kiện để doanh nghiệp ra đời và chiến thắng trong cạnh tranh.', 'Điều kiện để sản xuất kinh doanh diễn ra liên tục và ổn định.', 'Điều kiện để đầu tư và phát triển.'], 0, 'Đáp án đúng: A. Điều kiện tiền đề, đảm bảo sự tồn tại ổn định và phát triển.'),
+      mc(198, 'word_mc', 'Câu 16 (Word): Vốn lưu động của doanh nghiệp theo nguyên lý chung có thể được hiểu là:', ['Giá trị của toàn bộ tài sản lưu động của doanh nghiệp đó.', 'Giá trị của tài sản lưu động và một số tài sản khác có thời gian luân chuyển từ 5 đến 10 năm.', 'Giá trị của công cụ lao động và nguyên nhiên vật liệu có thời gian sử dụng ngắn.', 'Giá trị của tài sản lưu động, bằng phát minh sáng chế và các loại chứng khoán Nhà nước khác.'], 0, 'Đáp án đúng: A. Giá trị của toàn bộ tài sản lưu động của doanh nghiệp đó.'),
+      mc(199, 'word_mc', 'Câu 17 (Word): Nguyên nhân dẫn đến lạm phát ở nhiều nước có thể được tổng hợp lại bao gồm:', ['Lạm phát do cầu kéo, chi phí đẩy, bội chi Ngân sách Nhà nước và sự tăng trưởng tiền tệ quá mức.', 'Lạm phát do chi phí đẩy, cầu kéo, chiến tranh và thiên tai xảy ra liên tục trong nhiều năm.', 'Những yếu kém trong điều hành của Ngân hàng Trung ương.', 'Lạm phát do cầu kéo, chi phí đẩy và những bất ổn về chính trị như bị đảo chính.', 'Không phải các phương án trên.'], 0, 'Đáp án đúng: A. Cầu kéo, chi phí đẩy, bội chi NSNN và sự tăng trưởng tiền tệ quá mức.'),
+      mc(200, 'word_mc', 'Câu 18 (Word): Sự khác nhau căn bản của vốn lưu động và vốn cố định là:', ['Quy mô và đặc điểm luân chuyển.', 'Đặc điểm luân chuyển, vai trò và hình thức tồn tại.', 'Quy mô và hình thức tồn tại.', 'Đặc điểm luân chuyển, hình thức tồn tại, thời gian sử dụng.', 'Vai trò và đặc điểm luân chuyển.'], 3, 'Đáp án đúng: D. Đặc điểm luân chuyển, hình thức tồn tại, thời gian sử dụng.'),
+      mc(201, 'word_mc', 'Câu 19 (Word): Nguồn vốn quan trọng nhất đáp ứng nhu cầu đầu tư phát triển và hiện đại hóa các doanh nghiệp Việt Nam là:', ['Chủ doanh nghiệp bỏ thêm vốn vào sản xuất kinh doanh.', 'Ngân sách Nhà nước hỗ trợ.', 'Tín dụng trung và dài hạn từ các ngân hàng thương mại, đặc biệt là ngân hàng thương mại Nhà nước.', 'Nguồn vốn sẵn có trong các tầng lớp dân cư.', 'Nguồn vốn từ nước ngoài: liên doanh, vay, nhận viện trợ.'], 2, 'Đáp án đúng: C. Tín dụng trung và dài hạn từ các ngân hàng thương mại, đặc biệt là ngân hàng thương mại Nhà nước.'),
+      mc(202, 'word_mc', 'Câu 20 (Word): Lạm phát sẽ tác động xấu đến:', ['Thu nhập của các ngân hàng thương mại và các tổ chức tín dụng.', 'Thu nhập của mọi tầng lớp dân cư.', 'Thu nhập của các chuyên gia nước ngoài.', 'Thu nhập cố định của những người làm công.'], 3, 'Đáp án đúng: D. Thu nhập cố định của những người làm công.'),
+      mc(203, 'word_mc', 'Câu 21 (Word): Ý nghĩa của việc nghiên cứu sự phân biệt giữa vốn cố định và vốn lưu động của một doanh nghiệp là:', ['Tìm ra các biện pháp quản lý, sử dụng để thực hiện khấu hao tài sản cố định nhanh chóng nhất.', 'Tìm ra các biện pháp để quản lý và tăng nhanh vòng quay của vốn lưu động.', 'Tìm ra các biện pháp để tiết kiệm vốn.', 'Tìm ra các biện pháp quản lý sử dụng hiệu quả nhất đối với mỗi loại.', 'Để bảo toàn vốn cố định và an toàn trong sử dụng vốn lưu động.'], 3, 'Đáp án đúng: D. Tìm ra các biện pháp quản lý sử dụng hiệu quả nhất đối với mỗi loại.'),
+      mc(204, 'word_mc', 'Câu 22 (Word): Vốn tín dụng ngân hàng có những vai trò đối với doanh nghiệp cụ thể là:', ['Bổ sung thêm vốn lưu động cho các doanh nghiệp theo thời vụ và củng cố hạch toán kinh tế.', 'Tăng cường hiệu quả kinh tế và bổ sung nhu cầu về vốn trong quá trình sản xuất kinh doanh của các doanh nghiệp.', 'Bổ sung thêm vốn cố định cho các doanh nghiệp, nhất là Việt Nam trong giai đoạn hiện nay.', 'Tăng cường hiệu quả kinh tế và khả năng cạnh tranh cho các doanh nghiệp.'], 1, 'Đáp án đúng: B. Tăng cường hiệu quả kinh tế và bổ sung nhu cầu về vốn trong quá trình SXKD của các DN.'),
+      mc(205, 'word_mc', 'Câu 23 (Word): Những khoản mục thu thường xuyên trong cân đối Ngân sách Nhà nước bao gồm:', ['Thuế, sở hữu tài sản, phí và lệ phí.', 'Thuế, sở hữu tài sản, phí và lệ phí, phát hành trái phiếu chính phủ.', 'Thuế, sở hữu tài sản, phí và lệ phí, lợi tức cổ phần của Nhà nước.', 'Thuế, phí và lệ phí, từ các khoản viện trợ có hoàn lại.', 'Thuế, phí và lệ phí, bán và cho thuê tài sản thuộc sở hữu của Nhà nước.', 'Thuế, phí và lệ phí, từ vay nợ của nước ngoài.'], 0, 'Đáp án đúng: A. Thuế, sở hữu tài sản, phí và lệ phí.'),
+      mc(206, 'word_mc', 'Câu 24 (Word): Những khoản chi nào dưới đây của ngân sách Nhà nước là chi cho đầu tư phát triển kinh tế - xã hội:', ['Chi dự trữ Nhà nước, chi chuyển nhượng đầu tư.', 'Chi hỗ trợ vốn cho DNNN, và đầu tư vào hạ tầng cơ sở của nền kinh tế.', 'Chi chăm sóc và bảo vệ trẻ em.', 'Chi đầu tư cho nghiên cứu khoa học, công nghệ và bảo vệ môi trường.', 'Chi trợ giá mặt hàng chính sách.', 'Chi giải quyết chế độ tiền lương khối hành chính sự nghiệp.', 'Cả B, C và D', 'Cả A, F và D'], 1, 'Đáp án đúng: B. Chi hỗ trợ vốn cho DNNN và đầu tư vào hạ tầng cơ sở của nền kinh tế.'),
+      mc(207, 'word_mc', 'Câu 25 (Word): Các khoản thu nào dưới đây được coi là thu không thường xuyên của Ngân sách Nhà nước Việt Nam:', ['Thuế thu nhập cá nhân và các khoản viện trợ không hoàn lại.', 'Thuế lạm phát, thuế thu nhập cá nhân và thu từ các đợt phát hành công trái.', 'Thu từ sở hữu tài sản và kết dư ngân sách năm trước.', 'Viện trợ không hoàn lại và vay nợ nước ngoài.', 'Tất cả các phương án trên đều sai.'], 3, 'Đáp án đúng: D. Viện trợ không hoàn lại và vay nợ nước ngoài.'),
+      mc(208, 'word_mc', 'Câu 26 (Word): Khoản thu nào dưới đây chiếm tỷ trọng lớn nhất trong tổng thu Ngân sách Nhà nước ở Việt Nam:', ['Thuế.', 'Phí.', 'Lệ phí.', 'Sở hữu tài sản: DNNN và các tài sản khác.'], 0, 'Đáp án đúng: A. Thuế.'),
+      mc(209, 'word_mc', 'Câu 27 (Word): Việc nghiên cứu những tác động tiêu cực của Thuế có tác dụng:', ['Để xây dựng kế hoạch cắt giảm thuế nhằm giảm thiểu gánh nặng thuế cho các doanh nghiệp và công chúng.', 'Để xây dựng chính sách thuế tối ưu, đảm bảo doanh thu Thuế cho Ngân sách Nhà nước.', 'Để kích thích xuất khẩu hàng hóa ra nước ngoài và giảm thiểu gánh nặng thuế cho công chúng.', 'Để kích thích nhập khẩu hàng hóa ra nước ngoài và giảm thiểu gánh nặng thuế cho công chúng.'], 1, 'Đáp án đúng: B. Xây dựng chính sách thuế tối ưu, đảm bảo doanh thu Thuế cho NSNN.'),
+      mc(210, 'word_mc', 'Câu 28 (Word): Ảnh hưởng của thâm hụt ngân sách đối với nền kinh tế thông qua sự tác động tới:', ['Lãi suất thị trường.', 'Tổng tiết kiệm quốc gia.', 'Đầu tư và cán cân thương mại quốc tế.', 'Cả A, B, C.'], 3, 'Đáp án đúng: D. Cả A, B, C.'),
+      mc(211, 'word_mc', 'Câu 29 (Word): Thuế được coi là có vai trò quan trọng đối với nền kinh tế bởi vì:', ['Thuế là nguồn thu chủ yếu của Ngân sách Nhà nước và là công cụ quản lý và điều tiết vĩ mô nền KTQD.', 'Thuế là công cụ để kích thích nhập khẩu và thu hút đầu tư nước ngoài vào Việt Nam, đặc biệt trong giai đoạn công nghiệp hóa, hiện đại hóa hiện nay.', 'Chính sách Thuế là một trong những nội dung cơ bản của chính sách tài chính quốc gia.', 'Việc quy định nghĩa vụ đóng góp về Thuế thường được phổ biến thành Luật hay do Bộ Tài chính trực tiếp ban hành.'], 0, 'Đáp án đúng: A. Nguồn thu chủ yếu của NSNN và công cụ quản lý, điều tiết vĩ mô.'),
+      mc(212, 'word_mc', 'Câu 30 (Word): Trong các khoản chi sau, khoản chi nào là thuộc chi thường xuyên:', ['Chi dân số KHHGĐ.', 'Chi khoa học, công nghệ và môi trường.', 'Chi giải quyết việc làm.', 'Chi trợ cấp NS cho Phường, Xã.', 'Chi bù giá hàng chính sách.', 'Chi dự trữ vật tư của Nhà nước'], 0, 'Đáp án đúng: A. Chi dân số KHHGĐ.'),
+      mc(213, 'word_mc', 'Câu 31 (Word): Nguyên nhân thất thu Thuế ở Việt Nam bao gồm:', ['Do chính sách Thuế và những bất cập trong chi tiêu của Ngân sách Nhà nước.', 'Do hạn chế về nhận thức của công chúng và một số quan chức.', 'Do những hạn chế của cán bộ Thuế.', 'Do tất cả các nguyên nhân trên.'], 3, 'Đáp án đúng: D. Do tất cả các nguyên nhân trên.'),
+      mc(214, 'word_mc', 'Câu 32 (Word): Chọn nguyên tắc cân đối NSNN đúng:', ['Thu NS - Chi NS > 0.', 'Thu NS (không bao gồm thu từ đi vay) - Chi NS thường xuyên > 0.', 'Thu NSNN - Chi thường xuyên = Chi đầu tư + trả nợ (cả tín dụng NN).', 'Thu NS = Chi NS'], 1, 'Đáp án đúng: B. Thu NS (không bao gồm thu từ đi vay) - Chi NS thường xuyên > 0.'),
+      mc(215, 'word_mc', 'Câu 33 (Word): Các giải pháp để tài trợ thâm hụt Ngân sách Nhà nước bao gồm:', ['Tăng thuế, tăng phát hành trái phiếu Chính phủ và Tín phiếu Kho bạc.', 'Phát hành tiền, tăng thuế thu nhập cá nhân và phát hành trái phiếu Chính phủ.', 'Tăng thuế, phát hành tiền và trái phiếu Chính phủ để vay tiền dân cư.', 'Tăng thuế, tăng phát hành tiền và vay nợ nước ngoài.', 'Không có giải pháp nào trên đây.'], 4, 'Đáp án đúng: E. Không có giải pháp nào trên đây (tài trợ thâm hụt gồm vay trong nước, vay nước ngoài và phát hành tiền; tăng thuế là giải pháp giảm thâm hụt chứ không phải tài trợ).'),
+      mc(216, 'word_mc', 'Câu 34 (Word): Trong các giải pháp nhằm khắc phục thâm hụt Ngân sách Nhà nước dưới đây, giải pháp nào sẽ có ảnh hưởng đến mức cung tiền tệ?', ['Phát hành thêm tiền mặt vào lưu thông.', 'Vay dân cư trong nước thông qua phát hành trái phiếu Chính phủ và Tín phiếu Kho bạc.', 'Phát hành trái phiếu Quốc tế.', 'Phát hành và bán trái phiếu Chính phủ cho các Ngân hàng Thương mại.', 'Cả A và D.', 'Cả A và C'], 4, 'Đáp án đúng: E. Cả A và D.'),
+      mc(217, 'word_mc', 'Câu 35 (Word): Giải pháp bù đắp thâm hụt Ngân Sách Nhà nước có chi phí cơ hội thấp nhất là:', ['Chỉ cần phát hành thêm tiền mặt vào lưu thông.', 'Vay tiền của dân cư.', 'Chỉ cần tăng thuế, đặc biệt thuế thu nhập doanh nghiệp.', 'Chỉ cần tăng thuế, đặc biệt là thuế Xuất - Nhập khẩu.'], 1, 'Đáp án đúng: B. Vay tiền của dân cư.'),
+      mc(218, 'word_mc', 'Câu 36 (Word): Chính sách Tài khóa được hiểu là:', ['Chính sách Tiền tệ mở rộng theo quan điểm mới.', 'Chính sách Tài chính Quốc gia.', 'Là chính sách kinh tế vĩ mô nhằm ổn định và tăng trưởng nền kinh tế thông qua các công cụ Thu, Chi Ngân sách Nhà nước.', 'Là bộ phận cấu thành chính sách Tài chính Quốc gia, có các công cụ Thu, Chi Ngân sách Nhà nước, và các công cụ điều tiết Cung và Cầu tiền tệ.'], 2, 'Đáp án đúng: C. Chính sách kinh tế vĩ mô ổn định và tăng trưởng thông qua công cụ Thu, Chi NSNN.'),
+      mc(219, 'word_mc', 'Câu 37 (Word): Đặc trưng nào khiến cho Thị trường Chứng khoán bị coi là có tính chất "may rủi" giống với "sòng bạc"?', ['Rủi ro cao và tất cả người tham gia đều giàu lên một cách rất nhanh chóng.', 'Tất cả mọi tính toán đều mang tính tương đối.', 'Rất nhộn nhịp và hấp dẫn, thích hợp với người ưa thích mạo hiểm và phải có rất nhiều tiền.', 'Nếu có vốn lớn và bản lĩnh thì sẽ đảm bảo thắng lợi.'], 1, 'Đáp án đúng: B. Tất cả mọi tính toán đều mang tính tương đối.'),
+      mc(220, 'word_mc', 'Câu 38 (Word): Thị trường chứng khoán trên thực tế chính là:', ['Sở giao dịch chứng khoán.', 'Tất cả những nơi diễn ra các hoạt động mua và bán vốn trung và dài hạn.', 'Tất cả những nơi mua và bán chứng khoán.', 'Tất cả những nơi mua và bán cổ phiếu và trái phiếu.'], 2, 'Đáp án đúng: C. Tất cả những nơi mua và bán chứng khoán.'),
+      mc(221, 'word_mc', 'Câu 39 (Word): Thị trường vốn trên thực tế được hiểu là:', ['Thị trường mở.', 'Thị trường chứng khoán.', 'Thị trường tín dụng trung, dài hạn và thị trường chứng khoán.', 'Tất cả những nơi diễn ra các hoạt động mua và bán vốn với thời hạn trên một năm.', 'Tất cả những nơi diễn ra các hoạt động mua và bán vốn với thời hạn trên một năm giữa các ngân hàng thương mại với các doanh nghiệp và dân cư.'], 3, 'Đáp án đúng: D. Tất cả những nơi diễn ra hoạt động mua và bán vốn với thời hạn trên một năm.'),
+      mc(222, 'word_mc', 'Câu 40 (Word): Căn cứ được sử dụng để phân biệt thị trường vốn và thị trường tiền tệ là:', ['Thời hạn chuyển giao vốn và mức độ rủi ro.', 'Thời hạn, phương thức chuyển giao vốn và các chủ thể tham gia.', 'Công cụ tài chính được sử dụng và lãi suất.', 'Các chủ thể tham gia và lãi suất.', 'Thời hạn chuyển giao vốn.'], 4, 'Đáp án đúng: E. Thời hạn chuyển giao vốn.'),
+      mc(223, 'word_mc', 'Câu 41 (Word): Các công cụ tài chính nào dưới đây là chứng khoán:', ['Chứng chỉ tiền gửi (CDs).', 'Kỳ phiếu Ngân hàng.', 'Cổ phiếu thông thường.', 'Thương phiếu.', 'Tín phiếu Kho bạc.', 'Trái phiếu Chính phủ.'], 2, 'Đáp án đúng: C. Cổ phiếu thông thường (chứng khoán vốn tiêu biểu).'),
+      mc(224, 'word_mc', 'Câu 42 (Word): Các chủ thể tham gia thị trường mở bao gồm:', ['Ngân hàng Trung ương.', 'Các tổ chức tài chính trung gian phi ngân hàng và các ngân hàng thương mại thành viên.', 'Hộ gia đình.', 'Doanh nghiệp Nhà nước dưới hình thức các Tổng công ty.', 'Doanh nghiệp ngoài Quốc doanh với quy mô rất lớn.', 'Cả A và B.'], 5, 'Đáp án đúng: F. Cả A và B.'),
+      mc(225, 'word_mc', 'Câu 43 (Word): Nếu bạn cho rằng nền kinh tế sẽ suy sụp vào năm tới, thì bạn sẽ nắm giữ tài sản:', ['Cổ phiếu thông thường.', 'Trái phiếu Chính phủ.', 'Vàng SJC.', 'Bất động sản.', 'Ngoại tệ mạnh.', 'Đồ điện tử và gỗ quý.', 'Cả C và E', 'Cả B và D'], 6, 'Đáp án đúng: G. Cả C và E (Vàng SJC và Ngoại tệ mạnh - tài sản trú ẩn an toàn).'),
+      mc(226, 'word_mc', 'Câu 44 (Word): Sắp xếp thứ tự theo mức độ an toàn của các công cụ tài chính sau:', ['Ngân phiếu - Tín phiếu kho bạc - Trái phiếu CP - Chứng chỉ tiền gửi - Trái phiếu NH - Cổ phiếu.', 'Chứng chỉ tiền gửi - Ngân phiếu - Trái phiếu CP - Trái phiếu NH - Cổ phiếu - Tín phiếu kho bạc.', 'Trái phiếu CP - Trái phiếu NH - Cổ phiếu - Ngân phiếu - Tín phiếu kho bạc - Chứng chỉ tiền gửi.', 'Không có đáp án nào đúng.'], 3, 'Đáp án đúng: D. Không có đáp án nào đúng (an toàn nhất phải là Tín phiếu Kho bạc).'),
+      mc(227, 'word_mc', 'Câu 45 (Word): Phiếu nợ chuyển đổi là:', ['Cổ phiếu thông thường.', 'Trái phiếu công ty.', 'Trái phiếu công ty có khả năng chuyển thành cổ phiếu thông thường.', 'Trái phiếu Chính phủ có khả năng chuyển đổi thành cổ phiếu của bất cứ công ty cổ phần nào.', 'Không phải các loại giấy tờ có giá trên.'], 2, 'Đáp án đúng: C. Trái phiếu công ty có khả năng chuyển thành cổ phiếu thông thường.'),
+      mc(228, 'word_mc', 'Câu 46 (Word): Thị trường OTC:', ['Là thị trường vô hình, hoạt động diễn ra suốt ngày đêm và ở khắp mọi nơi.', 'Là Sở giao dịch thứ hai trong các nước có thị trường chứng khoán phát triển.', 'Là thị trường giao dịch các loại cổ phiếu của các doanh nghiệp vừa và nhỏ.', 'Là thị trường tự doanh của các công ty chứng khoán thành viên.', 'Là thị trường bán buôn các loại chứng khoán.'], 2, 'Đáp án đúng: C. Là thị trường giao dịch các loại cổ phiếu của các doanh nghiệp vừa và nhỏ.'),
+      mc(229, 'word_mc', 'Câu 47 (Word): Các công cụ tài chính bao gồm:', ['Các loại giấy tờ có giá được mua bán trên thị trường tài chính.', 'Cổ phiếu ưu đãi và phiếu nợ chuyển đổi.', 'Thương phiếu và những bảo lãnh của ngân hàng (Bank\'s Acceptances).', 'Các phương tiện thanh toán không dùng tiền mặt.'], 0, 'Đáp án đúng: A. Các loại giấy tờ có giá được mua bán trên thị trường tài chính.'),
+      mc(230, 'word_mc', 'Câu 48 (Word): Chứng khoán là:', ['Các giấy tờ có giá được mua bán trên thị trường tài chính.', 'Cổ phiếu và trái phiếu các loại.', 'Các giấy tờ có giá, mang lại thu nhập, quyền tham gia sở hữu hoặc đòi nợ, và được mua bán trên thị trường.', 'Tín phiếu Kho bạc và các loại thương phiếu.'], 2, 'Đáp án đúng: C. Các giấy tờ có giá mang lại thu nhập, quyền sở hữu hoặc đòi nợ và được mua bán trên thị trường.'),
+      mc(231, 'word_mc', 'Câu 49 (Word): Chức năng cơ bản nhất của thị trường chứng khoán là:', ['Cung cấp thông tin và định giá các doanh nghiệp.', 'Chuyển giao vốn, biến tiết kiệm thành đầu tư.', 'Dự báo "sức khỏe" của nền kinh tế, kênh dẫn truyền vốn quan trọng bậc nhất của nền kinh tế thị trường.', 'Định giá doanh nghiệp, cung cấp thông tin, tạo khả năng giám sát của Nhà nước'], 1, 'Đáp án đúng: B. Chuyển giao vốn, biến tiết kiệm thành đầu tư.'),
+      mc(232, 'word_mc', 'Câu 50 (Word): Sự hình thành và tồn tại song song giữa hoạt động của hệ thống ngân hàng và thị trường chứng khoán là vì:', ['Hai “kênh” dẫn truyền vốn này sẽ cạnh tranh tích cực với nhau, và “kênh” có hiệu quả hơn sẽ được tồn tại và phát triển.', 'Hai “kênh” này sẽ bổ sung cho nhau và do vậy đáp ứng đầy đủ nhất nhu cầu về vốn đầu tư vì thoả mãn mọi đối tượng có đặc điểm về ưa chuộng rủi ro của công chúng trong nền kinh tế.', 'Thị trường chứng khoán là một đặc trưng cơ bản của nền kinh tế thị trường.', 'Các ngân hàng sẽ bị phá sản nếu không có hoạt động của thị trường chứng khoán và ngược lại.'], 1, 'Đáp án đúng: B. Hai kênh bổ sung cho nhau, đáp ứng đa dạng khẩu vị rủi ro của công chúng.'),
+      mc(233, 'word_mc', 'Câu 51 (Word): Chức năng duy nhất của thị trường tài chính là:', ['Chuyển giao vốn biến tiết kiệm thành đầu tư.', 'Tổ chức các hoạt động tài chính.', 'Tạo điều kiện cho các doanh nghiệp được quảng bá hoạt động và sản phẩm.', 'Đáp ứng nhu cầu vay và cho vay của các chủ thể khác nhau trong nền kinh tế.'], 0, 'Đáp án đúng: A. Chuyển giao vốn biến tiết kiệm thành đầu tư.'),
+      mc(234, 'word_mc', 'Câu 52 (Word): Những mệnh đề nào dưới đây được coi là đúng:', ['Các loại lãi suất thường thay đổi cùng chiều.', 'Trên thị trường có nhiều loại lãi suất khác nhau.', 'Lãi suất dài hạn thường cao hơn lãi suất ngắn hạn.', 'Tất cả các câu trên đều đúng.'], 3, 'Đáp án đúng: D. Tất cả các câu trên đều đúng.'),
+      mc(235, 'word_mc', 'Câu 53 (Word): Một trái phiếu hiện tại đang được bán với giá cao hơn mệnh giá thì:', ['Lợi tức của trái phiếu cao hơn tỷ suất coupon.', 'Lợi tức của trái phiếu bằng lãi suất coupon.', 'Lợi tức của trái phiếu thấp hơn tỷ suất coupon.', 'Không xác định được lợi tức của trái phiếu.'], 2, 'Đáp án đúng: C. Lợi tức của trái phiếu thấp hơn tỷ suất coupon.'),
+      mc(236, 'word_mc', 'Câu 54 (Word): Chọn mệnh đề đúng trong các mệnh đề sau đây:', ['Tỷ suất coupon của trái phiếu thường là cố định trong suốt thời gian tồn tại của trái phiếu.', 'Lợi tức do trái phiếu mang lại luôn cố định.', 'Tỷ suất coupon của trái phiếu bằng với mệnh giá trái phiếu.', 'Tất cả các loại trái phiếu đều trả lãi.'], 0, 'Đáp án đúng: A. Tỷ suất coupon thường cố định trong suốt thời gian tồn tại của trái phiếu.'),
+      mc(237, 'word_mc', 'Câu 55 (Word): Nếu một trái phiếu có tỷ suất coupon (trả hàng năm) là 5%, kỳ hạn 4 năm, mệnh giá $1000, các trái phiếu tương tự đang được bán với mức lợi tức 8%, thì giá của trái phiếu này là bao nhiêu?', ['$1000', '$880,22', '$900,64', '$910,35'], 2, 'Đáp án đúng: C. $900,64 (P = 50/1,08 + 50/1,08² + 50/1,08³ + 1050/1,08⁴ = $900,64).'),
+      mc(238, 'word_mc', 'Câu 56 (Word): Một Tín phiếu Kho bạc kỳ hạn một năm mệnh giá $100 đang được bán trên thị trường với tỷ suất lợi tức là 20%. Giá của tín phiếu đó được bán trên thị trường là:', ['$80.55', '$83.33 (file gốc ghi 583.33)', '$90.00', '$93.33'], 1, 'Đáp án đúng: B. $83.33 (P = 100 / (1 + 0,20) = $83,33).'),
+      mc(239, 'word_mc', 'Câu 57 (Word): Chỉ ra mệnh đề không đúng trong các mệnh đề sau:', ['Rủi ro vỡ nợ càng cao thì lợi tức của trái phiếu càng cao.', 'Trái phiếu được bán với giá cao hơn mệnh giá có chất lượng rất cao.', 'Trái phiếu có tính thanh khoản càng kém thì lợi tức càng cao.', 'Trái phiếu công ty có lợi tức cao hơn so với trái phiếu chính phủ.'], 1, 'Đáp án đúng: B. Giá bán cao hơn mệnh giá chỉ phản ánh lãi suất coupon lớn hơn lãi suất thị trường, không đồng nghĩa chất lượng rất cao.'),
+      mc(240, 'word_mc', 'Câu 58 (Word): Yếu tố nào không được coi là nguồn cung ứng nguồn vốn cho vay?', ['Tiết kiệm của hộ gia đình.', 'Quỹ khấu hao tài sản cố định của doanh nghiệp.', 'Thặng dư ngân sách của Chính phủ và địa phương', 'Các khoản đầu tư của doanh nghiệp.'], 3, 'Đáp án đúng: D. Các khoản đầu tư của doanh nghiệp (đây là cầu vốn).'),
+      mc(241, 'word_mc', 'Câu 59 (Word): Theo lý thuyết về dự tính về cấu trúc kỳ hạn của lãi suất thì:', ['Các nhà đầu tư không có sự khác biệt giữa việc nắm giữ các trái phiếu dài hạn và ngắn hạn.', 'Lãi suất dài hạn phụ thuộc vào dự tính của nhà đầu tư về các lãi suất ngắn hạn trong tương lai.', 'Sự ưa thích của các nhà đầu tư có tổ chức quyết định lãi suất dài hạn.', 'Môi trường ưu tiên và thị trường phân cách làm cho cấu trúc kỳ hạn trở thành không có ý nghĩa.'], 1, 'Đáp án đúng: B. Lãi suất dài hạn bằng trung bình các lãi suất ngắn hạn dự tính trong tương lai.'),
+      mc(242, 'word_mc', 'Câu 60 (Word): Chọn các mệnh đề đúng trong các mệnh đề sau:', ['Chứng khoán có độ thanh khoản càng cao thì lợi tức càng thấp.', 'Kỳ hạn chứng khoán càng dài thì lợi tức càng cao.', 'Các chứng khoán ngắn hạn có độ rủi ro về giá cao hơn các chứng khoán dài hạn.', 'Các mệnh đề A và B là đúng.'], 3, 'Đáp án đúng: D. Các mệnh đề A và B là đúng.'),
+      mc(243, 'word_mc', 'Câu 61 (Word): Giả định các yếu tố khác không thay đổi, trong điều kiện nền kinh tế thị trường, khi nhiều người muốn cho vay vốn trong khi chỉ có ít người muốn đi vay thì lãi suất sẽ:', ['Tăng', 'Giảm', 'Không bị ảnh hưởng', 'Thay đổi theo chính sách điều tiết của Nhà nước.'], 1, 'Đáp án đúng: B. Giảm (cung vốn > cầu vốn).'),
+      mc(244, 'word_mc', 'Câu 62 (Word): Giả định các yếu tố khác không thay đổi, khi lãi suất trên thị trường tăng, thì giá của trái phiếu sẽ:', ['Tăng', 'Giảm', 'Không thay đổi'], 1, 'Đáp án đúng: B. Giảm (giá trái phiếu biến động ngược chiều với lãi suất thị trường).'),
+      mc(245, 'word_mc', 'Câu 63 (Word): Giả định các yếu tố khác không thay đổi, khi lãi suất trên thị trường giảm, thì giá của trái phiếu sẽ:', ['Tăng.', 'Giảm.', 'Không thay đổi'], 0, 'Đáp án đúng: A. Tăng.'),
+      mc(246, 'word_mc', 'Câu 64 (Word): Một trái phiếu có tỷ suất coupon bằng với lãi suất trên thị trường sẽ được bán với giá nào?', ['Thấp hơn mệnh giá.', 'Cao hơn mệnh giá.', 'Bằng mệnh giá.', 'Không xác định được giá.'], 2, 'Đáp án đúng: C. Bằng mệnh giá.'),
+      mc(247, 'word_mc', 'Câu 65 (Word): Một trái phiếu có tỷ suất coupon cao hơn lãi suất trên thị trường sẽ được bán với giá nào?', ['Thấp hơn mệnh giá.', 'Cao hơn mệnh giá.', 'Bằng mệnh giá.', 'Không xác định được giá'], 1, 'Đáp án đúng: B. Cao hơn mệnh giá.'),
+      mc(248, 'word_mc', 'Câu 66 (Word): Một trái phiếu có tỷ suất coupon thấp hơn lãi suất trên thị trường sẽ được bán với giá nào?', ['Thấp hơn mệnh giá.', 'Cao hơn mệnh giá.', 'Bằng mệnh giá.', 'Không xác định được giá.'], 0, 'Đáp án đúng: A. Thấp hơn mệnh giá.'),
+      mc(249, 'word_mc', 'Câu 67 (Word): Giả định các yếu tố khác không thay đổi cũng như không kể tới sự ưu tiên và sự phân cách về thị trường, khi mức độ rủi ro của khoản vay càng cao thì lãi suất cho vay sẽ:', ['Càng tăng.', 'Càng giảm.', 'Không thay đổi'], 0, 'Đáp án đúng: A. Càng tăng (phần bù rủi ro cao hơn).'),
+      mc(250, 'word_mc', 'Câu 68 (Word): Không kể tới các yếu tố khác như: thị trường phân cách hay môi trường ưu tiên, khi thời hạn cho vay càng dài thì lãi suất cho vay sẽ:', ['Càng cao.', 'Càng thấp.', 'Không thay đổi.', 'Cao gấp đôi.'], 0, 'Đáp án đúng: A. Càng cao.'),
+      mc(251, 'word_mc', 'Câu 69 (Word): Lãi suất thực sự có nghĩa là:', ['Lãi suất ghi trên các hợp đồng kinh tế.', 'Là lãi suất chiết khấu hay tái chiết khấu.', 'Là lãi suất danh nghĩa sau khi đã loại bỏ tỷ lệ lạm phát.', 'Là lãi suất LIBOR, SIBOR hay PIBOR, v.v...'], 2, 'Đáp án đúng: C. Lãi suất danh nghĩa sau khi đã loại bỏ tỷ lệ lạm phát.'),
+      mc(252, 'word_mc', 'Câu 70 (Word): Khi lãi suất giảm, trong điều kiện ở Việt Nam, bạn sẽ:', ['Mua ngoại tệ và vàng để dự trữ.', 'Bán trái phiếu Chính phủ và đầu tư vào các doanh nghiệp lãi suất cao hơn.', 'Bán trái phiếu Chính phủ đang nắm giữ và gửi tiền ra nước ngoài.', 'Tăng đầu tư vào đất đai hay các bất động sản khác.'], 3, 'Đáp án đúng: D. Tăng đầu tư vào đất đai hay các bất động sản khác.'),
+      mc(253, 'word_mc', 'Câu 71 (Word): Nhu cầu vay vốn của khách hàng sẽ thay đổi như thế nào nếu chi tiêu của Chính phủ và thuế giảm xuống?', ['Tăng.', 'Giảm.', 'Không thay đổi.', 'Không có cơ sở để đưa ra nhận định.'], 3, 'Đáp án đúng: D. Không có cơ sở để đưa ra nhận định (G giảm và T giảm tác động ngược chiều lên tổng cầu).'),
+      mc(254, 'word_mc', 'Câu 72 (Word): Phải chăng tất cả mọi người đều bị thiệt hại khi lãi suất tăng?', ['Đúng, nhất là các ngân hàng thương mại.', 'Sai, vì các ngân hàng thương mại sẽ luôn có lợi do thu nhập từ lãi suất cho vay.', '50% số người có lợi và 50% số người bị thiệt hại.', 'Tất cả các nhận định trên đều sai.'], 3, 'Đáp án đúng: D. Tất cả các nhận định trên đều sai (người gửi tiết kiệm/cho vay được lợi, người vay bị thiệt).'),
+      mc(255, 'word_mc', 'Câu 73 (Word): Vì sao các công ty bảo hiểm tai nạn và tài sản lại đầu tư nhiều vào trái phiếu Địa phương, trong khi các công ty bảo hiểm sinh mạng lại không làm như thế?', ['Vì sinh mạng con người là quý nhất.', 'Vì trái phiếu Địa phương cũng là một dạng trái phiếu Chính phủ an toàn nhưng không hấp dẫn đối với các công ty bảo hiểm sinh mạng.', 'Vì loại hình bảo hiểm tai nạn và tài sản nhất thiết phải có lợi nhuận.', 'Vì công ty bảo hiểm sinh mạng muốn mở rộng cho vay ngắn hạn để có hiệu quả hơn.'], 1, 'Đáp án đúng: B. Trái phiếu địa phương an toàn và được miễn thuế nhưng lợi suất trước thuế thấp, kém hấp dẫn với bảo hiểm nhân thọ.'),
+      mc(256, 'word_mc', 'Câu 74 (Word): Để có thể ổn định lãi suất ở một mức độ nhất định, sự tăng lên trong cầu tiền tệ dẫn đến sự tăng lên cùng tốc độ của cung tiền tệ bởi vì:', ['Cung và cầu tiền tệ luôn biến động cùng chiều với nhau và cùng chiều với lãi suất.', 'Cung và cầu tiền tệ luôn biến động ngược chiều với nhau và ngược chiều với lãi suất.', 'Cung và cầu tiền tệ luôn biến động cùng chiều với nhau và ngược chiều với lãi suất.', 'Lãi suất phụ thuộc vào cung và cầu tiền tệ.'], 3, 'Đáp án đúng: D. Lãi suất phụ thuộc vào cung và cầu tiền tệ.'),
+      mc(257, 'word_mc', 'Câu 75 (Word): Lãi suất trả cho tiền gửi (huy động vốn) của ngân hàng phụ thuộc vào các yếu tố:', ['Nhu cầu về nguồn vốn của ngân hàng và thời hạn của khoản tiền gửi.', 'Nhu cầu và thời hạn vay vốn của khách hàng.', 'Mức độ rủi ro của món vay và thời hạn sử dụng vốn của khách hàng.', 'Quy mô và thời hạn của khoản tiền gửi.'], 0, 'Đáp án đúng: A. Nhu cầu về nguồn vốn của ngân hàng và thời hạn của khoản tiền gửi.'),
+      mc(258, 'word_mc', 'Câu 76 (Word): Trong nền kinh tế thị trường, giả định các yếu tố khác không thay đổi, khi lạm phát được dự đoán sẽ tăng lên thì:', ['Lãi suất danh nghĩa sẽ tăng.', 'Lãi suất danh nghĩa sẽ giảm.', 'Lãi suất thực sẽ tăng.', 'Lãi suất thực có xu hướng giảm.', 'Không có cơ sở để xác định.'], 0, 'Đáp án đúng: A. Lãi suất danh nghĩa sẽ tăng (hiệu ứng Fisher).'),
+      mc(259, 'word_mc', 'Câu 77 (Word): Lãi suất cho vay của ngân hàng đối với các món vay khác nhau sẽ khác nhau phụ thuộc vào:', ['Mức độ rủi ro của món vay.', 'Thời hạn của món vay dài ngắn khác nhau.', 'Khách hàng vay vốn thuộc đối tượng ưu tiên.', 'Vị trí địa lý của khách hàng vay vốn.', 'Tất cả các trường hợp trên.'], 4, 'Đáp án đúng: E. Tất cả các trường hợp trên.'),
+      mc(260, 'word_mc', 'Câu 78 (Word): Nếu cung tiền tệ tăng, giả định các yếu tố khác không thay đổi, thì giá chứng khoán sẽ được dự đoán là sẽ:', ['Tăng.', 'Giảm.', 'Không đổi.'], 0, 'Đáp án đúng: A. Tăng (cung tiền tăng làm giảm lãi suất, tăng giá chứng khoán).'),
+      mc(261, 'word_mc', 'Câu 79 (Word): Lý do khiến cho sự phá sản ngân hàng được coi là nghiêm trọng đối với nền kinh tế là:', ['Một ngân hàng phá sản sẽ gây nên mối lo sợ về sự phá sản của hàng loạt các ngân hàng khác.', 'Các cuộc phá sản ngân hàng làm giảm lượng tiền cung ứng trong nền kinh tế.', 'Một số lượng nhất định các doanh nghiệp và công chúng bị thiệt hại.', 'Tất cả các ý trên đều sai.'], 0, 'Đáp án đúng: A. Hiệu ứng lây lan (domino) gây hoảng loạn rút tiền hàng loạt.'),
+      mc(262, 'word_mc', 'Câu 80 (Word): Ngân hàng thương mại hiện đại được quan niệm là:', ['Công ty cổ phần thật sự lớn.', 'Công ty đa quốc gia thuộc sở hữu nhà nước.', 'Một Tổng công ty đặc biệt được chuyên môn hóa vào hoạt động kinh doanh tín dụng.', 'Một loại hình trung gian tài chính.'], 3, 'Đáp án đúng: D. Một loại hình trung gian tài chính.'),
+      mc(263, 'word_mc', 'Câu 81 (Word): Chiết khấu thương phiếu có thể được hiểu là:', ['Ngân hàng cho vay có cơ sở bảo đảm và căn cứ vào giá trị thương phiếu, với lãi suất là lãi suất chiết khấu trên thị trường.', 'Mua đứt thương phiếu đó hay một bộ giấy tờ có giá nào đó với lãi suất chiết khấu.', 'Ngân hàng cho vay căn cứ vào giá trị của thương phiếu được khách hàng cầm cố tại ngân hàng và ngân hàng không tính lãi.', 'Một loại cho vay có bảo đảm, căn cứ vào giá trị thương phiếu với thời hạn đến ngày đáo hạn của thương phiếu đó.'], 3, 'Đáp án đúng: D. Một loại cho vay có bảo đảm, căn cứ vào giá trị thương phiếu với thời hạn đến ngày đáo hạn của thương phiếu đó.'),
+      mc(264, 'word_mc', 'Câu 82 (Word): Để khắc phục tình trạng nợ xấu, các ngân hàng thương mại cần phải:', ['Cho vay càng ít càng tốt.', 'Cho vay càng nhiều càng tốt.', 'Tuân thủ các nguyên tắc và quy trình tín dụng, ngoài ra phải đặc biệt chú trọng vào tài sản thế chấp.', 'Không ngừng đổi mới công nghệ và đa dạng hóa sản phẩm dịch vụ nhằm tăng cường khả năng tiếp cận, gần gũi và hỗ trợ khách hàng.'], 2, 'Đáp án đúng: C. Tuân thủ nguyên tắc, quy trình tín dụng và chú trọng tài sản bảo đảm.'),
+      mc(265, 'word_mc', 'Câu 83 (Word): Nợ quá hạn là tình trạng chung của các ngân hàng thương mại bởi vì:', ['Các ngân hàng luôn chạy theo rủi ro để tối đa hoá lợi nhuận.', 'Các ngân hàng cố gắng cho vay nhiều nhất có thể.', 'Có những nguyên nhân khách quan bất khả kháng dẫn đến nợ quá hạn.', 'Có sự can thiệp quá nhiều của Chính phủ.'], 2, 'Đáp án đúng: C. Có những nguyên nhân khách quan bất khả kháng dẫn đến nợ quá hạn.'),
+      mc(266, 'word_mc', 'Câu 84 (Word): Tại sao một ngân hàng có quy mô lớn thường dễ tạo ra nhiều lợi nhuận hơn ngân hàng nhỏ?', ['Có lợi thế và lợi ích theo quy mô.', 'Có tiềm năng lớn trong huy động và sử dụng vốn, có uy tín và nhiều khách hàng.', 'Có điều kiện để cải tiến công nghệ, đa dạng hóa hoạt động giảm thiểu rủi ro.', 'Vì tất cả các yếu tố trên.'], 3, 'Đáp án đúng: D. Vì tất cả các yếu tố trên.'),
+      mc(267, 'word_mc', 'Câu 85 (Word): Các cơ quan quản lý Nhà nước cần phải hạn chế không cho các ngân hàng nắm giữ một số loại tài sản có nào đó nhằm mục đích:', ['Để tạo ra môi trường cạnh tranh bình đẳng trong nền kinh tế và sự an toàn, hiệu quả kinh doanh cho chính bản thân các ngân hàng này.', 'Để các ngân hàng tập trung vào các hoạt động truyền thống.', 'Để giảm áp lực cạnh tranh giữa các trung gian tài chính trong một địa bàn.', 'Để hạn chế sự thâm nhập quá sâu của các ngân hàng vào các doanh nghiệp.'], 0, 'Đáp án đúng: A. Tạo môi trường cạnh tranh bình đẳng và bảo đảm an toàn, hiệu quả kinh doanh cho ngân hàng.'),
+      mc(268, 'word_mc', 'Câu 86 (Word): Các hoạt động giao dịch theo kỳ hạn đối với các công cụ tài chính sẽ có tác dụng:', ['Tăng tính thanh khoản cho các công cụ tài chính.', 'Giảm thiểu rủi ro cho các công cụ tài chính.', 'Đa dạng hóa và tăng tính sôi động của các hoạt động của thị trường tài chính.', 'Đáp ứng nhu cầu của mọi đối tượng tham gia thị trường tài chính.'], 1, 'Đáp án đúng: B. Giảm thiểu rủi ro cho các công cụ tài chính (phòng ngừa rủi ro).'),
+      mc(269, 'word_mc', 'Câu 87 (Word): Trong trường hợp nào thì "giá trị thị trường của một ngân hàng trở thành kém hơn" giá trị trên sổ sách:', ['Tình trạng nợ xấu đến mức nhất định và nguy cơ thu hồi nợ là rất khó khăn.', 'Có dấu hiệu phá sản rõ ràng.', 'Đang là bị đơn trong các vụ kiện tụng.', 'Cơ cấu tài sản bất hợp lý.'], 0, 'Đáp án đúng: A. Tình trạng nợ xấu đến mức nhất định và nguy cơ thu hồi nợ rất khó khăn.'),
+      mc(270, 'word_mc', 'Câu 88 (Word): Trong các nhóm nguyên nhân dẫn đến rủi ro tín dụng thì nhóm nguyên nhân nào được coi là quan trọng nhất?', ['Nhóm nguyên nhân thuộc về Chính phủ.', 'Nhóm nguyên nhân thuộc về hiệp hội ngân hàng thế giới.', 'Nhóm nguyên nhân thuộc về bản thân ngân hàng thương mại.', 'Nhóm nguyên nhân thuộc về khách hàng.'], 2, 'Đáp án đúng: C. Nhóm nguyên nhân thuộc về bản thân ngân hàng thương mại.'),
+      mc(271, 'word_mc', 'Câu 89 (Word): Tỷ lệ dự trữ bắt buộc đối với các ngân hàng thương mại nhất thiết phải:', ['Bằng 10% Nguồn vốn huy động.', 'Bằng 10% Nguồn vốn.', 'Bằng 10% Tiền gửi không kỳ hạn.', 'Theo quy định của Ngân hàng Trung ương trong từng thời kỳ.'], 3, 'Đáp án đúng: D. Theo quy định của Ngân hàng Trung ương trong từng thời kỳ.'),
+      mc(272, 'word_mc', 'Câu 90 (Word): Tài sản thế chấp cho một món vay phải đáp ứng các tiêu chuẩn:', ['Có giá trị tiền tệ và đảm bảo các yêu cầu pháp lý cần thiết.', 'Có thời gian sử dụng lâu dài và được nhiều người ưa thích.', 'Có giá trị trên 5.000.000 VND và được rất nhiều người ưa thích.', 'Thuộc quyền sở hữu hợp pháp của người vay vốn và có giá trị từ 200.000 VND.'], 0, 'Đáp án đúng: A. Có giá trị tiền tệ và đảm bảo các yêu cầu pháp lý cần thiết.'),
+      mc(273, 'word_mc', 'Câu 91 (Word): Sự an toàn và hiệu quả trong kinh doanh của một ngân hàng thương mại có thể được hiểu là:', ['Tuân thủ một cách nghiêm túc tất cả các quy định của Ngân hàng Trung ương.', 'Có tỷ suất lợi nhuận trên 10% năm và nợ quá hạn dưới 8%.', 'Không có nợ xấu và nợ quá hạn.', 'Hoạt động theo đúng quy định của pháp luật, có lợi nhuận và tỷ lệ nợ quá hạn ở mức cho phép.'], 3, 'Đáp án đúng: D. Hoạt động đúng pháp luật, có lợi nhuận và tỷ lệ nợ quá hạn trong mức cho phép.'),
+      mc(274, 'word_mc', 'Câu 92 (Word): Tỷ trọng vốn chủ sở hữu trên tổng tài sản của một ngân hàng thương mại được coi là an toàn khi đạt ở mức:', ['18%', '12%', '5.3%', '8%'], 3, 'Đáp án đúng: D. 8% (chuẩn an toàn vốn Basel).'),
+      mc(275, 'word_mc', 'Câu 93 (Word): Phí tổn và lợi ích của chính sách "quá lớn không để vỡ nợ" là gì?', ['Chi phí quản lý lớn nhưng có khả năng chịu đựng tổn thất, thậm chí thua lỗ.', 'Chi phí quản lý lớn nhưng dễ dàng thích nghi với thị trường.', 'Bộ máy cồng kềnh kém hiệu quả nhưng tiềm lực tài chính mạnh.', 'Chi phí đầu vào lớn nhưng hoạt động kinh doanh ổn định.'], 0, 'Đáp án đúng: A. Chi phí quản lý lớn nhưng có khả năng chịu đựng tổn thất, thậm chí thua lỗ.'),
+      mc(276, 'word_mc', 'Câu 94 (Word): Nợ quá hạn của một ngân hàng thương mại được xác định bằng:', ['Số tiền nợ quá hạn trên tổng dư nợ.', 'Số tiền khách hàng không trả nợ trên tổng dư nợ.', 'Số tiền nợ quá hạn trên dư nợ thực tế.', 'Số tiền được xoá nợ trên số vốn vay.'], 0, 'Đáp án đúng: A. Số tiền nợ quá hạn trên tổng dư nợ.'),
+      mc(277, 'word_mc', 'Câu 95 (Word): Chức năng trung gian tài chính của một ngân hàng thương mại có thể được hiểu là:', ['Làm cầu nối giữa người vay và cho vay tiền.', 'Làm cầu nối giữa các đối tượng khách hàng và sở giao dịch chứng khoán.', 'Cung cấp tất cả các dịch vụ tài chính theo quy định của pháp luật.', 'Biến các khoản vốn có thời hạn ngắn thành các khoản vốn đầu tư dài hạn hơn.'], 0, 'Đáp án đúng: A. Làm cầu nối giữa người vay và cho vay tiền.'),
+      mc(278, 'word_mc', 'Câu 96 (Word): Vì sao các ngân hàng thương mại cổ phần lại phải quy định mức vốn tối thiểu đối với các cổ đông:', ['Để đảm bảo quy mô vốn chủ sở hữu cho các ngân hàng, đảm bảo an toàn cho khách hàng của ngân hàng.', 'Để phòng chống khả năng phá sản và cổ đông bán tháo cổ phiếu.', 'Để Nhà nước dễ dàng kiểm soát.', 'Để đảm bảo khả năng huy động vốn của các ngân hàng này.'], 0, 'Đáp án đúng: A. Đảm bảo quy mô vốn chủ sở hữu và an toàn cho khách hàng.'),
+      mc(279, 'word_mc', 'Câu 97 (Word): Cơ sở để một ngân hàng tiến hành lựa chọn khách hàng bao gồm:', ['Khách hàng thuộc đối tượng ưu tiên của Nhà nước và thường xuyên trả nợ đúng hạn.', 'Khách hàng có công với cách mạng và cần được hưởng các chính sách ưu đãi.', 'Căn cứ vào mức độ rủi ro và thu nhập của món vay.', 'Khách hàng có trình độ từ đại học trở lên.'], 2, 'Đáp án đúng: C. Căn cứ vào mức độ rủi ro và thu nhập của món vay.'),
+      mc(280, 'word_mc', 'Câu 98 (Word): Các ngân hàng cạnh tranh với nhau chủ yếu dựa trên các công cụ:', ['Giảm thấp lãi suất cho vay và nâng cao lãi suất huy động.', 'Tăng cường cải tiến công nghệ và sản phẩm dịch vụ ngân hàng.', 'Tranh thủ tìm kiếm sự ưu đãi của Nhà nước.', 'Chạy theo các dự án lớn có lợi ích cao dù có mạo hiểm.'], 1, 'Đáp án đúng: B. Tăng cường cải tiến công nghệ và sản phẩm dịch vụ ngân hàng.'),
+      mc(281, 'word_mc', 'Câu 99 (Word): Các ngân hàng thương mại nhất thiết phải có tỷ lệ dự trữ vượt quá ở mức:', ['8% trên tổng tài sản.', '40% trên tổng nguồn vốn.', '10% trên tổng nguồn vốn.', 'Tuỳ theo các điều kiện kinh doanh từng ngân hàng.'], 3, 'Đáp án đúng: D. Tuỳ theo các điều kiện kinh doanh từng ngân hàng.'),
+      mc(282, 'word_mc', 'Câu 100 (Word): Nguyên nhân của rủi ro tín dụng bao gồm:', ['Sự yếu kém của các ngân hàng và khách hàng thiếu ý thức tự giác.', 'Đầu tư sai hướng và những tiêu cực trong hoạt động tín dụng.', 'Sự quản lý lỏng lẻo của Chính phủ và các cơ quan chức năng.', 'Sự yếu kém của ngân hàng, khách hàng và những nguyên nhân khách quan khác.'], 3, 'Đáp án đúng: D. Sự yếu kém của ngân hàng, khách hàng và những nguyên nhân khách quan khác.'),
+      mc(283, 'word_mc', 'Câu 101 (Word): Các ngân hàng thương mại Việt Nam có được phép tham gia vào hoạt động kinh doanh trên thị trường chứng khoán hay không?', ['Có, nhưng phải thông qua công ty chứng khoán độc lập.', 'Hoàn toàn không.', 'Được tham gia không hạn chế.', 'Có, nhưng sự tham gia rất hạn chế.'], 0, 'Đáp án đúng: A. Có, nhưng phải thông qua công ty chứng khoán độc lập.'),
+      mc(284, 'word_mc', 'Câu 102 (Word): Sự khác nhau căn bản giữa một ngân hàng thương mại và một công ty bảo hiểm là:', ['Ngân hàng thương mại không được thu phí của khách hàng.', 'Ngân hàng thương mại được phép nhận tiền gửi và cho vay bằng tiền trên cơ sở đó có thể tạo tiền gửi, tăng khả năng cho vay của cả hệ thống.', 'Ngân hàng thương mại không được phép dùng tiền gửi của khách hàng để đầu tư trung dài hạn, trừ trường hợp đầu tư trực tiếp vào các doanh nghiệp.', 'Ngân hàng thương mại không được phép tham gia hoạt động kinh doanh trên thị trường chứng khoán.'], 1, 'Đáp án đúng: B. NHTM được phép nhận tiền gửi, cho vay bằng tiền và tạo tiền gửi.'),
+      mc(285, 'word_mc', 'Câu 103 (Word): Nếu tỷ lệ tiền mặt và tiền gửi có thể phát hành séc tăng lên có thể hàm ý về:', ['Nền kinh tế đang tăng trưởng và có thể dẫn đến tình trạng “nóng bỏng”.', 'Nền kinh tế đang trong giai đoạn suy thoái.', 'Tốc độ lưu thông hàng hoá và tiền tệ tăng gắn với sự tăng trưởng kinh tế.', 'Ngân hàng Trung ương phát hành thêm tiền mặt vào lưu thông.'], 1, 'Đáp án đúng: B. Nền kinh tế đang trong giai đoạn suy thoái (công chúng ưu tiên nắm giữ tiền mặt).'),
+      mc(286, 'word_mc', 'Câu 104 (Word): Mức cung tiền tệ sẽ tăng lên khi:', ['Tiền dự trữ của các ngân hàng thương mại tăng.', 'Ngân hàng Trung ương phát hành thêm tiền mặt vào lưu thông.', 'Tỷ lệ dự trữ bắt buộc giảm xuống.', 'Nhu cầu vốn đầu tư trong nền kinh tế tăng.', 'Cả B, C và D'], 4, 'Đáp án đúng: E. Cả B, C và D.'),
+      mc(287, 'word_mc', 'Câu 105 (Word): Cơ số tiền tệ (MB) phụ thuộc vào các yếu tố:', ['Lãi suất, tỷ lệ dự trữ bắt buộc, khả năng cho vay của các ngân hàng thương mại.', 'Mục tiêu tối đa hoá lợi nhuận của các ngân hàng thương mại.', 'Tỷ lệ dự trữ bắt buộc, tỷ lệ dự trữ vượt quá và lượng tiền mặt trong lưu thông.', 'Mục tiêu mở rộng cung tiền tệ của Ngân hàng Trung ương'], 2, 'Đáp án đúng: C. Tỷ lệ dự trữ bắt buộc, tỷ lệ dự trữ vượt quá và lượng tiền mặt trong lưu thông (MB = C + RR + ER).'),
+      mc(288, 'word_mc', 'Câu 106 (Word): Theo anh chị các loại biến động sau, biến động nào ảnh hưởng đến cơ số tiền tệ (MB) với tốc độ nhanh nhất:', ['Sự gia tăng sử dụng séc', 'Sự gia tăng trong tài khoản tiền gửi có thể phát hành séc.', 'Lãi suất tăng lên.', 'Lãi suất giảm đi.'], 2, 'Đáp án đúng: C. Lãi suất tăng lên.'),
+      mc(289, 'word_mc', 'Câu 107 (Word): Khi các ngân hàng thương mại tăng tỷ lệ dự trữ vượt quá để bảo đảm khả năng thanh toán, số nhân tiền tệ sẽ thay đổi như thế nào? (giả định các yếu tố khác không thay đổi).', ['Tăng.', 'Giảm.', 'Giảm không đáng kể.', 'Không thay đổi.'], 1, 'Đáp án đúng: B. Giảm.'),
+      mc(290, 'word_mc', 'Câu 108 (Word): Khi Ngân hàng Trung ương hạ lãi suất tái chiết khấu, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào? (giả định các yếu tố khác không thay đổi).', ['Chắc chắn sẽ tăng.', 'Có thể sẽ tăng.', 'Có thể sẽ giảm.', 'Không thay đổi.'], 1, 'Đáp án đúng: B. Có thể sẽ tăng (còn phụ thuộc vào việc các NHTM có tăng vay từ NHTW hay không).'),
+      mc(291, 'word_mc', 'Câu 109 (Word): Giả định các yếu tố khác không thay đổi, khi ngân hàng Trung ương tăng tỷ lệ dự trữ bắt buộc, số nhân tiền tệ sẽ:', ['Giảm', 'Tăng', 'Không xác định được', 'Không thay đổi'], 0, 'Đáp án đúng: A. Giảm.'),
+      mc(292, 'word_mc', 'Câu 110 (Word): Giả định các yếu tố khác không thay đổi, cơ số tiền tệ (MB) sẽ giảm xuống khi:', ['Các ngân hàng thương mại rút tiền từ Ngân hàng Trung ương.', 'Ngân hàng Trung ương mở rộng cho vay đối với các ngân hàng thương mại.', 'Ngân hàng trung ương mua tín phiếu kho bạc trên thị trường mở.', 'Không có phương án nào đúng'], 3, 'Đáp án đúng: D. Không có phương án nào đúng (A không đổi MB; B và C đều làm MB tăng).'),
+      mc(293, 'word_mc', 'Câu 111 (Word): Mức cung tiền tệ sẽ tăng lên khi (câu 111):', ['Tiền dự trữ của các ngân hàng thương mại tăng.', 'Ngân hàng Trung ương phát hành thêm tiền mặt vào lưu thông.', 'Tỷ lệ dự trữ bắt buộc giảm xuống.', 'Nhu cầu vốn đầu tư trong nền kinh tế tăng.', 'Cả B, C và D'], 4, 'Đáp án đúng: E. Cả B, C và D.'),
+      mc(294, 'word_mc', 'Câu 112 (Word): Lượng tiền cung ứng thay đổi ngược chiều với sự thay đổi các nhân tố:', ['Tỷ lệ dự trữ bắt buộc (rr)', 'Tỷ lệ tiền mặt trên tiền gửi (C/D)', 'Tiền cơ sở (MB)', 'Tỷ lệ dự trữ vượt quá (ER/D)', 'Cả A và D', 'Tất cả các phương án trên.'], 4, 'Đáp án đúng: E. Cả A và D.'),
+      mc(295, 'word_mc', 'Câu 113 (Word): Lượng tiền cung ứng tương quan thuận với sự thay đổi:', ['Tỷ lệ dự trữ bắt buộc (rr)', 'Tỷ lệ tiền mặt trên tiền gửi (C/D)', 'Tiền cơ sở (MB)', 'Tỷ lệ dự trữ vượt quá (ER/D)', 'Cả C và D', 'Tất cả các phương án trên.'], 2, 'Đáp án đúng: C. Tiền cơ sở (MB) (MS = m × MB).'),
+      mc(296, 'word_mc', 'Câu 114 (Word): Một triệu VND được cất kỹ cả năm trong tủ nhà riêng của bạn có được tính là một bộ phận của M1 không?', ['Không, vì số tiền đó không tham gia lưu thông.', 'Có, vì số tiền đó vẫn nằm trong lưu thông hay còn gọi là phương tiện lưu thông tiềm năng.', 'Có, vì số tiền đó vẫn là phương tiện thanh toán do Ngân hàng Trung ương phát hành ra và có thể tham gia vào lưu thông bất kỳ lúc nào.', 'Không, vì M1 chỉ tính riêng theo từng năm.'], 2, 'Đáp án đúng: C. Có, vì tiền mặt ngoài hệ thống ngân hàng đều nằm trong C của M1.'),
+      mc(297, 'word_mc', 'Câu 115 (Word): Các hãng môi giới ở Mỹ vận động rất ráo riết để duy trì đạo luật Glass-Steagall (1933) nhằm mục đích:', ['Để các ngân hàng thương mại phải thu hẹp hoạt động trong nước.', 'Để các hãng môi giới đó không phải cạnh tranh với các ngân hàng thương mại trong các hoạt động kinh doanh chứng khoán.', 'Để các hãng môi giới đó có lợi thế hơn và mở rộng các hoạt động cho vay ngắn hạn.', 'Để các hãng môi giới đó duy trì khả năng độc quyền trong hoạt động kinh doanh ngoại tệ.'], 1, 'Đáp án đúng: B. Không phải cạnh tranh với NHTM trong kinh doanh chứng khoán.'),
+      mc(298, 'word_mc', 'Câu 116 (Word): Hãy cho biết ý kiến anh/chị về nhận định: "Số nhân tiền nhất thiết phải lớn hơn 1":', ['Đúng.', 'Sai', 'Không có cơ sở để khẳng định rõ ràng nhận định đó là đúng hay sai'], 1, 'Đáp án đúng: B. Sai (nếu tỷ lệ dự trữ bằng 100% thì m = 1).'),
+      mc(299, 'word_mc', 'Câu 117 (Word): Cơ số tiền tệ (MB) sẽ thay đổi như thế nào nếu Ngân hàng Trung ương bán 200 tỷ trái phiếu cho các ngân hàng thương mại trên thị trường mở?', ['Tăng.', 'Giảm.', 'Không đổi.', 'Không có cơ sở xác định về sự thay đổi của cơ số tiền tệ.'], 1, 'Đáp án đúng: B. Giảm (NHTW hút tiền về).'),
+      mc(300, 'word_mc', 'Câu 118 (Word): Giả định các yếu tố khác không thay đổi, khi Ngân hàng Trung ương giảm tỷ lệ dự trữ bắt buộc, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Có thể tăng', 'Có thể giảm', 'Có thể không tăng.', 'Có thể không giảm.', 'Chắc chắn sẽ tăng.', 'Chắc chắn sẽ giảm.'], 0, 'Đáp án đúng: A. Có thể tăng.'),
+      mc(301, 'word_mc', 'Câu 119 (Word): Cơ số tiền tệ (MB) phụ thuộc vào các yếu tố (câu 119):', ['Lãi suất, tỷ lệ dự trữ bắt buộc, khả năng cho vay của các ngân hàng thương mại.', 'Mục tiêu tối đa hóa lợi nhuận của các ngân hàng thương mại.', 'Tỷ lệ dự trữ bắt buộc, tỷ lệ dự trữ vượt quá và lượng tiền mặt trong lưu thông.', 'Mục tiêu mở rộng tiền tệ của Ngân hàng Trung ương'], 2, 'Đáp án đúng: C. Tỷ lệ dự trữ bắt buộc, tỷ lệ dự trữ vượt quá và lượng tiền mặt trong lưu thông.'),
+      mc(302, 'word_mc', 'Câu 120 (Word): Lượng tiền cung ứng sẽ thay đổi như thế nào nếu Ngân hàng Trung ương thực hiện các nghiệp vụ mua trên thị trường mở vào lúc mà lãi suất thị trường đang tăng lên?', ['Có thể sẽ tăng.', 'Có thể sẽ giảm.', 'Có thể không tăng.', 'Chắc chắn sẽ tăng', 'Chắc chắn sẽ giảm.'], 0, 'Đáp án đúng: A. Có thể sẽ tăng.'),
+      mc(303, 'word_mc', 'Câu 121 (Word): Hội đồng thống đốc của Ngân hàng Nhà nước quyết định chi 100 tỷ VND để xây dựng trụ sở, việc này có tác động gì đến cơ số tiền tệ?', ['Tăng.', 'Giảm.', 'Không đổi.', 'Không có cơ sở để xác định'], 0, 'Đáp án đúng: A. Tăng (bơm trực tiếp tiền cơ sở ra nền kinh tế).'),
+      mc(304, 'word_mc', 'Câu 122 (Word): Những tồn tại của lưu thông tiền tệ ở Việt Nam:', ['Tỷ trọng tiền mặt và ngoại tệ lớn, tốc độ lưu thông chậm.', 'Sức mua của đồng tiền không thực sự ổn định và lượng ngoại tệ quá lớn.', 'Tỷ trọng thanh toán bằng tiền mặt lớn, ngoại tệ trôi nổi nhiều, sức mua của đồng tiền chưa thực sự ổn định', 'Sức mua của đồng tiền không ổn định và lượng ngoại tệ chuyển ra nước ngoài lớn.'], 2, 'Đáp án đúng: C. Tỷ trọng thanh toán bằng tiền mặt lớn, ngoại tệ trôi nổi nhiều, sức mua chưa thực sự ổn định.'),
+      mc(305, 'word_mc', 'Câu 123 (Word): Khi Ngân hàng Trung ương mua vào một lượng tín phiếu Kho bạc trên thị trường mở, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Có thể tăng.', 'Có thể giảm.', 'Chắc chắn sẽ tăng.', 'Chắc chắn sẽ giảm', 'Không thay đổi.'], 0, 'Đáp án đúng: A. Có thể tăng.'),
+      mc(306, 'word_mc', 'Câu 124 (Word): Giả định các yếu tố khác không thay đổi, khi Ngân hàng Trung ương tăng tỷ lệ dự trữ bắt buộc, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Tăng.', 'Giảm.', 'Không thay đổi'], 1, 'Đáp án đúng: B. Giảm.'),
+      mc(307, 'word_mc', 'Câu 125 (Word): Giả định các yếu tố khác không thay đổi, khi Ngân hàng Trung ương giảm tỷ lệ dự trữ bắt buộc, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Tăng', 'Giảm', 'Không thay đổi'], 0, 'Đáp án đúng: A. Tăng.'),
+      mc(308, 'word_mc', 'Câu 126 (Word): Khi Ngân hàng Trung ương mua vào một lượng tín phiếu Kho bạc trên thị trường mở, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào? (3 đáp án)', ['Tăng', 'Giảm', 'Không thay đổi'], 0, 'Đáp án đúng: A. Tăng.'),
+      mc(309, 'word_mc', 'Câu 127 (Word): Khi Ngân hàng Trung ương bán ra một lượng tín phiếu Kho bạc trên thị trường mở, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Tăng', 'Giảm', 'Không thay đổi'], 1, 'Đáp án đúng: B. Giảm.'),
+      mc(310, 'word_mc', 'Câu 128 (Word): Khi Ngân hàng Trung ương giảm lãi suất tái chiết khấu, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào?', ['Chắc chắn sẽ tăng.', 'Có thể sẽ tăng.', 'Có thể sẽ giảm', 'Không thay đổi.'], 1, 'Đáp án đúng: B. Có thể sẽ tăng.'),
+      mc(311, 'word_mc', 'Câu 129 (Word): Khi Ngân hàng Trung ương tăng tỷ lệ dự trữ bắt buộc, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào (giả định các yếu tố khác không thay đổi).', ['Tăng.', 'Giảm.', 'Không thay đổi.'], 1, 'Đáp án đúng: B. Giảm.'),
+      mc(312, 'word_mc', 'Câu 130 (Word): Khi Ngân hàng Trung ương giảm tỷ lệ dự trữ bắt buộc, lượng tiền cung ứng (MS) sẽ thay đổi như thế nào (giả định các yếu tố khác không thay đổi).', ['Tăng.', 'Giảm.', 'Không thay đổi.'], 0, 'Đáp án đúng: A. Tăng.'),
+      mc(313, 'word_mc', 'Câu 131 (Word): Giả định các yếu tố khác không thay đổi, cơ số tiền tệ (MB) sẽ giảm xuống khi nào?', ['Các ngân hàng thương mại rút tiền từ ngân hàng Trung ương.', 'Ngân hàng trung ương mở rộng cho vay chiết khấu đối với các ngân hàng thương mại.', 'Ngân hàng trung ương mua tín phiếu kho bạc trên thị trường mở.', 'Không có câu nào đúng.'], 3, 'Đáp án đúng: D. Không có câu nào đúng.'),
+      mc(314, 'word_mc', 'Câu 132 (Word): Khi các ngân hàng thương mại tăng tỷ lệ dự trữ bảo đảm khả năng thanh toán (dự trữ vượt mức), số nhân tiền tệ sẽ thay đổi như thế nào (giả định các yếu tố khác không thay đổi):', ['Tăng', 'Giảm', 'Không thay đổi'], 1, 'Đáp án đúng: B. Giảm.'),
+      mc(315, 'word_mc', 'Câu 133 (Word): Trong một nền kinh tế, khi tỷ trọng tiền mặt trong tổng các phương tiện thanh toán giảm xuống, số nhân tiền tệ sẽ thay đổi như thế nào (giả định các yếu tố khác không thay đổi)?', ['Tăng.', 'Giảm.', 'Không thay đổi'], 0, 'Đáp án đúng: A. Tăng (tỷ lệ C/D giảm làm số nhân tiền tệ tăng).'),
+      mc(316, 'word_mc', 'Câu 134 (Word): Lãi suất thỏa thuận được áp dụng trong tín dụng ngoại tệ và Đồng Việt Nam được áp dụng ở nước ta kể từ:', ['tháng 7/2001 và tháng 6/2002.', 'tháng 7/2002 và tháng 7/2003.', 'Tháng 7/2001 và tháng 7/2002.', 'Tháng 7/2002 và tháng 7/2003.'], 0, 'Đáp án đúng: A. tháng 7/2001 và tháng 6/2002.'),
+      mc(317, 'word_mc', 'Câu 135 (Word): Cơ quan quản lý hoạt động ngân hàng thương mại có hiệu quả và an toàn nhất sẽ phải là:', ['Ngân hàng Trung ương.', 'Bộ Tài chính.', 'Bộ Công an.', 'Bộ Tư pháp.', 'Không phải tất cả các cơ quan nói trên.'], 0, 'Đáp án đúng: A. Ngân hàng Trung ương.'),
+      mc(318, 'word_mc', 'Câu 136 (Word): Phát hành tiền thông qua kênh tín dụng cho các ngân hàng trung gian là nghiệp vụ phát hành:', ['Tạm thời.', 'Vĩnh viễn.', 'Không xác định được.'], 0, 'Đáp án đúng: A. Tạm thời (khi đến hạn NHTM hoàn trả khoản vay thì tiền quay về NHTW).'),
+      mc(319, 'word_mc', 'Câu 137 (Word): Chính sách tiền tệ của Ngân hàng Nhà nước Việt Nam bao gồm có các công cụ chủ yếu như sau:', ['Chính sách dự trữ bắt buộc, chính sách lãi suất, chính sách tỷ giá, các hoạt động trên thị trường mở, chính sách hạn chế tín dụng', 'Chính sách dự trữ bắt buộc, chính sách lãi suất, chính sách chiết khấu và tái chiết khấu, các hoạt động trên thị trường mở, chính sách hạn chế tín dụng', 'Chính sách dự trữ bắt buộc, chính sách lãi suất, chính sách công nghiệp hoá, các hoạt động trên thị trường mở, chính sách hạn chế tín dụng.', 'Chính sách dự trữ bắt buộc, chính sách lãi suất, chính sách tỷ giá, các hoạt động trên thị trường mở, chính sách tài chính doanh nghiệp'], 1, 'Đáp án đúng: B. Dự trữ bắt buộc, lãi suất, chiết khấu và tái chiết khấu, thị trường mở, hạn chế tín dụng.'),
+      mc(320, 'word_mc', 'Câu 138 (Word): Khi Việt Nam bị thiên tai (bão lụt làm mất mùa), tỷ giá giữa đồng Việt Nam và Đô la Mỹ sẽ thay đổi như thế nào?', ['Tăng.', 'Không đổi.', 'Giảm.', 'Biến động tăng giá cho Đô la Mỹ.'], 3, 'Đáp án đúng: D. Biến động tăng giá cho Đô la Mỹ.'),
+      mc(321, 'word_mc', 'Câu 139 (Word): Khi đồng Phrăng Pháp tăng giá, bạn thích uống nhiều rượu vang California hơn hay nhiều rượu vang Pháp hơn (bỏ qua yếu tố sở thích)?', ['Rượu vang Pháp.', 'Rượu vang California.', 'Không có căn cứ để quyết định.'], 1, 'Đáp án đúng: B. Rượu vang California (rượu Pháp trở nên đắt hơn).'),
+      mc(322, 'word_mc', 'Câu 140 (Word): Thế giới có thể tiến tới một nền kinh tế hợp nhất với một đồng tiền duy nhất được không?', ['Có thể từ nay đến năm 2010, vì các nước cộng đồng Châu Âu là một ví dụ.', 'Sẽ rất khó khăn, vì sự phát triển và nền kinh tế các nước không đồng đều.', 'Chắc chắn thành hiện thực vì mục tiêu chung của các nước là như vậy', 'Chắc chắn, vì toàn cầu hóa đã trở thành xu thế tất yếu.'], 1, 'Đáp án đúng: B. Sẽ rất khó khăn vì trình độ phát triển kinh tế các nước không đồng đều.'),
+      mc(323, 'word_mc', 'Câu 141 (Word): Cán cân thanh toán quốc tế của một nước có thực sự là cân đối hay không?', ['Có.', 'Cân đối chỉ là ngẫu nhiên tạm thời.', 'Không.', 'Cân đối chỉ khi có sự can thiệp của Chính phủ.'], 1, 'Đáp án đúng: B. Cân đối chỉ là ngẫu nhiên tạm thời.'),
+      mc(324, 'word_mc', 'Câu 142 (Word): Khi hiệp ước song phương giữa Việt Nam và Mỹ (BTA) được thực hiện, tỷ giá giữa Đồng Việt Nam và Đô la Mỹ sẽ biến động như thế nào?', ['Tăng.', 'Không đổi.', 'Giảm.', 'Biến động tăng giá cho đồng Đô la Mỹ.', 'Chưa có cơ sở khẳng định.'], 4, 'Đáp án đúng: E. Chưa có cơ sở khẳng định.'),
+      mc(325, 'word_mc', 'Câu 143 (Word): Chính sách tỷ giá cố định có tác dụng chủ yếu:', ['Bảo trợ mậu dịch đối với các cơ sở sản xuất hàng hoá trong nước.', 'Đảm bảo nhu cầu chi tiêu của ngân sách Nhà nước.', 'Đảm bảo khả năng ổn định sức mua của đồng nội tệ và các mục tiêu kinh tế-xã hội.', 'Hạn chế ảnh hưởng của thị trường tài chính quốc tế.'], 2, 'Đáp án đúng: C. Đảm bảo ổn định sức mua đồng nội tệ và các mục tiêu kinh tế - xã hội.'),
+      mc(326, 'word_mc', 'Câu 144 (Word): Thâm hụt ngân sách của chính phủ có ảnh hưởng đến cán cân thanh toán quốc tế không?', ['Có.', 'Không.', 'Tùy theo từng trường hợp cụ thể.'], 0, 'Đáp án đúng: A. Có (hiện tượng thâm hụt kép).'),
+      mc(327, 'word_mc', 'Câu 145 (Word): Trong một nền kinh tế, khi lạm phát được dự đoán sẽ tăng lên thì điều gì sẽ xảy ra?', ['Lãi suất danh nghĩa sẽ tăng', 'Lãi suất danh nghĩa sẽ giảm', 'Lãi suất thực sẽ tăng', 'Lãi suất thực sẽ giảm'], 0, 'Đáp án đúng: A. Lãi suất danh nghĩa sẽ tăng.'),
+      mc(328, 'word_mc', 'Câu 146 (Word): Việt Nam trong nửa đầu năm 1996 có tình trạng giảm lạm phát, đứng trên giác độ chính sách tiền tệ, điều đó có nghĩa là gì:', ['Cung tiền tệ lớn hơn cầu tiền tệ.', 'Lãi suất quá cao.', 'Cung tiền tệ nhỏ hơn cầu tiền tệ do cầu tiền tệ tăng quá nhanh.', 'Cán cân thanh toán quốc tế của Việt Nam bị thâm hụt nghiêm trọng.', 'Cung tiền tệ lớn hơn cầu tiền thực tế.'], 2, 'Đáp án đúng: C. Cung tiền tệ nhỏ hơn cầu tiền tệ do cầu tiền tệ tăng quá nhanh.'),
+      mc(329, 'word_mc', 'Câu 147 (Word): Khi tổng sản phẩm ở dưới mức tiềm năng, mặt bằng giá cả sẽ ở mức nào nếu đường tổng cầu vẫn không đổi sau một thời gian?', ['Mức cao.', 'Lúc đầu ở mức thấp sau đó sẽ tăng lên.', 'Mức thấp.', 'Lúc đầu ở mức cao sau đó trở về trạng thái cân bằng.'], 2, 'Đáp án đúng: C. Mức thấp.'),
+      mc(330, 'word_mc', 'Câu 148 (Word): Lạm phát phi mã là lạm phát ở mức:', ['Nền kinh tế cân bằng trên mức tiềm năng', 'Tỷ lệ lạm phát ở dưới mức 3 (ba) chữ số.', 'Tỷ lệ lạm phát ở mức 2 (hai) chữ số nhưng dưới mức 3 (ba) chữ số.', 'Nền kinh tế cân bằng ở mức dưới tiềm năng.'], 2, 'Đáp án đúng: C. Tỷ lệ lạm phát ở mức 2 chữ số nhưng dưới mức 3 chữ số.'),
+      mc(331, 'word_mc', 'Câu 149 (Word): Theo như lý thuyết thì ở nước ta đã có thời kỳ lạm phát đã ở mức:', ['Phi mã.', 'Siêu lạm phát.', 'Chỉ ở mức vừa phải hay ở mức có thể kiểm soát được.', 'Chưa bao giờ quá lạm phát phi mã.'], 1, 'Đáp án đúng: B. Siêu lạm phát (giai đoạn năm 1986).')
+    ];
+
+    /* ==========================================================================
+       3. QUẢN LÝ NGÂN HÀNG CÂU HỎI (MẶC ĐỊNH + TỰ THÊM TỪ LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEY = 'thientoan_tctt_full331_custom_v1';
+    let customQuestions = [];
+    let currentQuiz = [];
+    let currentIndex = 0;
+    let userAnswers = {};
+
+    function loadCustomQuestions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        customQuestions = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        customQuestions = [];
+      }
+      updateCustomBadge();
+    }
+
+    function saveCustomQuestions() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(customQuestions));
+      } catch (e) {
+        showImportStatus('Lỗi lưu trữ: Bộ nhớ trình duyệt đã đầy (hãy giảm dung lượng ảnh tải lên).', 'error');
+      }
+      updateCustomBadge();
+    }
+
+    function updateCustomBadge() {
+      const badge = document.getElementById('customCountBadge');
+      if (badge) badge.textContent = customQuestions.length;
+      const allOpt = document.querySelector('#chapterSelect option[value="all"]');
+      if (allOpt) {
+        const total = DEFAULT_QUESTIONS.length + customQuestions.length;
+        allOpt.textContent = `Tất cả ngân hàng TCTT (${total} câu)`;
+      }
+      const customOpt = document.querySelector('#chapterSelect option[value="custom"]');
+      if (customOpt) {
+        customOpt.textContent = `Câu hỏi tự thêm của tôi (${customQuestions.length} câu)`;
+      }
+    }
+
+    function getAllQuestions() {
+      return [...DEFAULT_QUESTIONS, ...customQuestions].map(q => ({
+        ...q,
+        chapterName: q.chapterName || CHAPTER_NAMES[q.chapter] || 'Câu hỏi mở rộng'
+      }));
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function isDuplicateQuestion(text) {
+      const norm = normalizeText(text);
+      return getAllQuestions().some(q => normalizeText(q.text) === norm);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initQuiz(customList = null) {
+      const filterVal = document.getElementById('chapterSelect').value;
+      const countVal = document.getElementById('countSelect').value;
+      let pool = [];
+
+      if (customList) {
+        pool = customList;
+      } else {
+        const allQ = getAllQuestions();
+        if (filterVal === 'all') {
+          pool = allQ;
+        } else if (filterVal === 'type_tf') {
+          pool = allQ.filter(q => q.isTrueFalse);
+        } else if (filterVal === 'type_mc') {
+          pool = allQ.filter(q => !q.isTrueFalse);
+        } else if (filterVal === 'src_orig') {
+          pool = allQ.filter(q => q.source === 'orig');
+        } else if (filterVal === 'pdf_tf') {
+          pool = allQ.filter(q => q.source === 'pdf_tf');
+        } else if (filterVal === 'pdf_mc') {
+          pool = allQ.filter(q => q.source === 'pdf_mc');
+        } else if (filterVal === 'word_mc') {
+          pool = allQ.filter(q => q.source === 'word_mc' || q.chapter === 'word_mc');
+        } else if (filterVal === 'custom') {
+          pool = customQuestions.map(q => ({
+            ...q,
+            chapterName: CHAPTER_NAMES[q.chapter] || 'Câu hỏi tự thêm'
+          }));
+        } else {
+          pool = allQ.filter(q => q.chapter === filterVal);
+        }
+
+        pool = shuffleArray(pool);
+        if (countVal !== 'all') {
+          const limit = parseInt(countVal, 10);
+          if (!isNaN(limit) && limit > 0) {
+            pool = pool.slice(0, limit);
+          }
+        }
+      }
+
+      if (pool.length === 0) {
+        currentQuiz = [];
+        document.getElementById('qBadge').textContent = '0 / 0';
+        document.getElementById('qChapter').textContent = 'Chưa có câu hỏi';
+        document.getElementById('qText').textContent = 'Mục này hiện chưa có câu hỏi nào. Hãy bấm "➕ Thêm / Nhập câu hỏi" hoặc chọn bộ đề khác.';
+        document.getElementById('diagramBox').style.display = 'none';
+        document.getElementById('optionsList').innerHTML = '';
+        document.getElementById('explanationBox').classList.remove('show');
+        document.getElementById('mapGrid').innerHTML = '';
+        updateStats();
+        return;
+      }
+
+      // Giữ cố định thứ tự cho câu Đúng/Sai và câu có tham chiếu (vd: "Cả A và B", "Tất cả các ý trên")
+      currentQuiz = shuffleArray(pool).map(q => ({
+        ...q,
+        shuffledOptions: (q.isTrueFalse || q.keepOptionOrder) ? [...q.options] : shuffleArray(q.options)
+      }));
+
+      currentIndex = 0;
+      userAnswers = {};
+
+      document.getElementById('summaryCard').classList.remove('show');
+      document.getElementById('quizWorkspace').style.display = 'grid';
+
+      renderQuestion();
+      renderMap();
+      updateStats();
+    }
+
+    /* ==========================================================================
+       4. HIỂN THỊ CÂU HỎI, XỬ LÝ CHỌN ĐÁP ÁN & CẬP NHẬT GIAO DIỆN
+       ========================================================================== */
+    function renderQuestion() {
+      const q = currentQuiz[currentIndex];
+      if (!q) return;
+
+      const total = currentQuiz.length;
+      const typeTag = q.isTrueFalse ? 'Đúng / Sai' : 'Trắc nghiệm';
+      document.getElementById('qBadge').textContent = `Câu ${currentIndex + 1} / ${total} • ${typeTag}`;
+      document.getElementById('qChapter').textContent = q.chapterName;
+      document.getElementById('qText').textContent = q.text;
+
+      const diagramBox = document.getElementById('diagramBox');
+      const diagramContent = document.getElementById('diagramContent');
+      if (q.image) {
+        diagramContent.innerHTML = `<img src="${q.image}" alt="Hình minh họa câu hỏi">`;
+        diagramBox.style.display = 'block';
+      } else {
+        diagramContent.innerHTML = '';
+        diagramBox.style.display = 'none';
+      }
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+      const savedAnswer = userAnswers[q.id];
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+
+        let iconText = '';
+        if (savedAnswer !== undefined) {
+          btn.disabled = true;
+          if (opt.isCorrect) {
+            btn.classList.add('is-correct');
+            iconText = '✓';
+          } else if (savedAnswer.selectedIdx === idx && !opt.isCorrect) {
+            btn.classList.add('is-wrong');
+            iconText = '✗';
+          }
+        }
+
+        const badgeLetter = opt.letter || LETTERS[idx] || String(idx + 1);
+        btn.innerHTML = `
+          <span class="option-letter">${badgeLetter}</span>
+          <span class="option-content">${opt.text}</span>
+          <span class="option-icon">${iconText}</span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(idx));
+        optionsList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      const expText = document.getElementById('explanationText');
+      if (savedAnswer !== undefined) {
+        expText.textContent = q.explanation;
+        expBox.classList.add('show');
+      } else {
+        expBox.classList.remove('show');
+      }
+
+      document.getElementById('btnPrev').disabled = currentIndex === 0;
+      const btnNext = document.getElementById('btnNext');
+      btnNext.textContent = currentIndex === total - 1 ? 'Hoàn thành & Xem điểm ✓' : 'Câu tiếp theo →';
+
+      updateStats();
+      renderMap();
+    }
+
+    function handleSelectOption(selectedIdx) {
+      const q = currentQuiz[currentIndex];
+      if (userAnswers[q.id] !== undefined) return;
+
+      const isCorrect = q.shuffledOptions[selectedIdx].isCorrect;
+      userAnswers[q.id] = { selectedIdx, isCorrect };
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const total = currentQuiz.length;
+      const answeredList = Object.values(userAnswers);
+      const correctCount = answeredList.filter(a => a.isCorrect).length;
+      const wrongCount = answeredList.length - correctCount;
+      const score = total > 0 ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+
+      document.getElementById('statProgress').textContent = total > 0 ? `${currentIndex + 1} / ${total}` : '0 / 0';
+      document.getElementById('statCorrect').textContent = correctCount;
+      document.getElementById('statWrong').textContent = wrongCount;
+      document.getElementById('statScore').textContent = score;
+      document.getElementById('mapAnsweredCount').textContent = `${answeredList.length}/${total} đã làm`;
+    }
+
+    function renderMap() {
+      const mapGrid = document.getElementById('mapGrid');
+      mapGrid.innerHTML = '';
+
+      currentQuiz.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'map-btn';
+        btn.textContent = idx + 1;
+
+        const ans = userAnswers[q.id];
+        if (idx === currentIndex) {
+          btn.classList.add('current');
+        } else if (ans) {
+          btn.classList.add(ans.isCorrect ? 'correct' : 'wrong');
+        }
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        mapGrid.appendChild(btn);
+      });
+    }
+
+    function showSummary() {
+      const total = currentQuiz.length;
+      const answeredList = Object.values(userAnswers);
+      const correctCount = answeredList.filter(a => a.isCorrect).length;
+      const wrongCount = answeredList.length - correctCount;
+      const score = total > 0 ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+
+      document.getElementById('summaryScore').textContent = `${score} / 10`;
+      document.getElementById('sumTotal').textContent = total;
+      document.getElementById('sumCorrect').textContent = correctCount;
+      document.getElementById('sumWrong').textContent = wrongCount;
+
+      const msg = parseFloat(score) >= 8
+        ? 'Xuất sắc! Bạn nắm rất vững kiến thức Tài chính - Tiền tệ!'
+        : parseFloat(score) >= 5
+          ? 'Khá tốt! Hãy ôn lại những câu sai để đạt điểm tối đa nhé.'
+          : 'Cần ôn tập thêm! Bấm nút bên dưới để luyện lại các câu làm sai ngay.';
+      document.getElementById('summaryMessage').textContent = msg;
+
+      const wrongQuestions = currentQuiz.filter(q => userAnswers[q.id] && !userAnswers[q.id].isCorrect);
+      document.getElementById('btnReviewWrong').style.display = wrongQuestions.length > 0 ? 'inline-flex' : 'none';
+
+      document.getElementById('quizWorkspace').style.display = 'none';
+      document.getElementById('summaryCard').classList.add('show');
+    }
+
+    /* ==========================================================================
+       5. GẮN SỰ KIỆN ĐIỀU KHIỂN, ZOOM ẢNH & MODAL NHẬP CÂU HỎI
+       ========================================================================== */
+    document.getElementById('chapterSelect').addEventListener('change', () => initQuiz());
+    document.getElementById('countSelect').addEventListener('change', () => initQuiz());
+    document.getElementById('btnShuffle').addEventListener('click', () => initQuiz());
+    document.getElementById('btnNewQuiz').addEventListener('click', () => initQuiz());
+    document.getElementById('btnFinish').addEventListener('click', showSummary);
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      if (currentIndex < currentQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById('btnBackQuiz').addEventListener('click', () => {
+      document.getElementById('summaryCard').classList.remove('show');
+      document.getElementById('quizWorkspace').style.display = 'grid';
+    });
+
+    document.getElementById('btnReviewWrong').addEventListener('click', () => {
+      const wrongQuestions = currentQuiz.filter(q => userAnswers[q.id] && !userAnswers[q.id].isCorrect);
+      if (wrongQuestions.length > 0) initQuiz(wrongQuestions);
+    });
+
+    const zoomModal = document.getElementById('zoomModal');
+    const modalSvgWrap = document.getElementById('modalSvgWrap');
+
+    document.getElementById('diagramBox').addEventListener('click', () => {
+      const q = currentQuiz[currentIndex];
+      if (!q || !q.image) return;
+      modalSvgWrap.innerHTML = `<img src="${q.image}" style="max-width:100%; display:block; margin:12px auto 0; border-radius:8px;" alt="Phóng to hình minh họa">`;
+      zoomModal.classList.add('show');
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => zoomModal.classList.remove('show'));
+    zoomModal.addEventListener('click', (e) => { if (e.target === zoomModal) zoomModal.classList.remove('show'); });
+
+    const importModal = document.getElementById('importModal');
+    const importStatus = document.getElementById('importStatus');
+
+    function showImportStatus(msg, type) {
+      importStatus.textContent = msg;
+      importStatus.className = `import-status ${type}`;
+    }
+
+    document.getElementById('btnOpenImport').addEventListener('click', () => {
+      importStatus.className = 'import-status';
+      updateCustomBadge();
+      importModal.classList.add('show');
+    });
+
+    document.getElementById('btnCloseImport').addEventListener('click', () => importModal.classList.remove('show'));
+    importModal.addEventListener('click', (e) => { if (e.target === importModal) importModal.classList.remove('show'); });
+
+    document.getElementById('tabBulk').addEventListener('click', () => {
+      document.getElementById('tabBulk').classList.add('active');
+      document.getElementById('tabSingle').classList.remove('active');
+      document.getElementById('panelBulk').style.display = 'block';
+      document.getElementById('panelSingle').style.display = 'none';
+      importStatus.className = 'import-status';
+    });
+
+    document.getElementById('tabSingle').addEventListener('click', () => {
+      document.getElementById('tabSingle').classList.add('active');
+      document.getElementById('tabBulk').classList.remove('active');
+      document.getElementById('panelSingle').style.display = 'block';
+      document.getElementById('panelBulk').style.display = 'none';
+      importStatus.className = 'import-status';
+    });
+
+    function parseBulkQuestions(rawText, defaultChapter) {
+      const trimmed = rawText.trim();
+      if (!trimmed) return [];
+
+      if (trimmed.startsWith('[')) {
+        try {
+          const arr = JSON.parse(trimmed);
+          if (Array.isArray(arr)) {
+            return arr.filter(item => item && item.text && Array.isArray(item.options) && item.options.length >= 2)
+              .map(item => ({
+                chapter: item.chapter || defaultChapter,
+                isTrueFalse: Boolean(item.isTrueFalse),
+                text: String(item.text).trim(),
+                options: item.options.slice(0, 8).map(o => ({
+                  letter: o.letter,
+                  text: String(o.text || o).trim(),
+                  isCorrect: Boolean(o.isCorrect)
+                })),
+                explanation: item.explanation ? String(item.explanation).trim() : 'Chưa có giải thích chi tiết.'
+              }));
+          }
+        } catch (e) { /* Chuyển sang parse Text */ }
+      }
+
+      const blocks = trimmed.split(/\n\s*\n+/);
+      const parsed = [];
+
+      blocks.forEach(block => {
+        const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return;
+
+        let qText = '';
+        const opts = [];
+        let ansRaw = '';
+        let explanation = 'Chưa có giải thích chi tiết.';
+
+        lines.forEach(line => {
+          const optMatch = line.match(/^([A-Ha-h])[\.\)\:]\s*(.+)$/);
+          const ansMatch = line.match(/^(?:Đáp án|Dap an|Answer|Key)\s*[:\-]?\s*(Đúng|Dung|Sai|Đ|D|S|[A-Ha-h])/i);
+          const expMatch = line.match(/^(?:Giải thích|Giai thich|Note)\s*[:\-]?\s*(.+)$/i);
+
+          if (ansMatch) {
+            ansRaw = ansMatch[1].toUpperCase();
+          } else if (expMatch) {
+            explanation = expMatch[1].trim();
+          } else if (optMatch && opts.length < 8) {
+            opts.push({ letter: optMatch[1].toUpperCase(), text: optMatch[2].trim() });
+          } else if (opts.length === 0) {
+            const cleanQ = line.replace(/^(?:Câu|Cau)\s*\d*\s*[:\.\-]?\s*/i, '');
+            qText += (qText ? ' ' : '') + cleanQ;
+          }
+        });
+
+        if (qText && opts.length >= 2 && LETTERS.includes(ansRaw)) {
+          parsed.push({
+            chapter: defaultChapter,
+            isTrueFalse: false,
+            keepOptionOrder: shouldKeepOptionOrder(opts.map(o => o.text)),
+            text: qText,
+            options: opts.map(o => ({ text: o.text, isCorrect: o.letter === ansRaw })),
+            explanation
+          });
+        } else if (qText && opts.length === 0 && ['Đ', 'D', 'ĐÚNG', 'DUNG', 'S', 'SAI'].includes(ansRaw)) {
+          const isTrue = ['Đ', 'D', 'ĐÚNG', 'DUNG'].includes(ansRaw);
+          parsed.push({
+            chapter: defaultChapter,
+            isTrueFalse: true,
+            text: qText,
+            options: [
+              { letter: 'Đ', text: 'Đúng (Đ)', isCorrect: isTrue },
+              { letter: 'S', text: 'Sai (S)', isCorrect: !isTrue }
+            ],
+            explanation
+          });
+        }
+      });
+
+      return parsed;
+    }
+
+    document.getElementById('btnImportBulk').addEventListener('click', () => {
+      const rawText = document.getElementById('bulkInput').value;
+      const chapter = document.getElementById('bulkChapter').value;
+      const items = parseBulkQuestions(rawText, chapter);
+
+      if (items.length === 0) {
+        showImportStatus('Không nhận diện được câu hỏi hợp lệ. Hãy dán theo mẫu Đúng/Sai (Câu / Đáp án: Đ hoặc S) hoặc trắc nghiệm A/B/C/D.', 'error');
+        return;
+      }
+
+      let added = 0;
+      let skipped = 0;
+      let nextId = Date.now();
+
+      items.forEach(item => {
+        if (isDuplicateQuestion(item.text)) {
+          skipped++;
+        } else {
+          customQuestions.push({ id: nextId++, ...item });
+          added++;
+        }
+      });
+
+      saveCustomQuestions();
+      document.getElementById('bulkInput').value = '';
+      showImportStatus(`Đã thêm thành công ${added} câu hỏi mới${skipped > 0 ? ` (tự động bỏ qua ${skipped} câu trùng lặp)` : ''}!`, 'success');
+      initQuiz();
+    });
+
+    document.getElementById('btnAddSingle').addEventListener('click', () => {
+      const chapter = document.getElementById('singleChapter').value;
+      const text = document.getElementById('singleText').value.trim();
+      const isTrue = document.getElementById('singleCorrect').value === 'true';
+      const explanation = document.getElementById('singleExp').value.trim() || 'Chưa có giải thích chi tiết.';
+      const fileInput = document.getElementById('singleImage');
+
+      if (!text) {
+        showImportStatus('Vui lòng nhập nội dung câu hỏi nhận định.', 'error');
+        return;
+      }
+      if (isDuplicateQuestion(text)) {
+        showImportStatus('Câu hỏi này đã tồn tại trong ngân hàng đề (trùng lặp).', 'error');
+        return;
+      }
+
+      const saveItem = (imageDataUrl = null) => {
+        customQuestions.push({
+          id: Date.now(),
+          chapter,
+          isTrueFalse: true,
+          text,
+          image: imageDataUrl,
+          options: [
+            { letter: 'Đ', text: 'Đúng (Đ)', isCorrect: isTrue },
+            { letter: 'S', text: 'Sai (S)', isCorrect: !isTrue }
+          ],
+          explanation
+        });
+        saveCustomQuestions();
+        document.getElementById('singleText').value = '';
+        document.getElementById('singleExp').value = '';
+        fileInput.value = '';
+        showImportStatus('Đã lưu thành công 1 câu hỏi Đúng/Sai mới vào ngân hàng đề!', 'success');
+        initQuiz();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => saveItem(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveItem(null);
+      }
+    });
+
+    document.getElementById('btnClearCustom').addEventListener('click', () => {
+      if (customQuestions.length === 0) {
+        showImportStatus('Hiện không có câu hỏi tự thêm nào để xóa.', 'error');
+        return;
+      }
+      customQuestions = [];
+      saveCustomQuestions();
+      showImportStatus('Đã xóa toàn bộ các câu hỏi tự thêm. 331 câu hỏi mặc định vẫn được giữ nguyên.', 'success');
+      initQuiz();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustomQuestions();
+      initQuiz();
+    });
+  </script>
+</body>
+</html>
